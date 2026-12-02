@@ -4,7 +4,7 @@ Página estática (HTML + CSS + JS en un solo archivo). No necesita instalar nad
 
 ## Fotos
 Guardá las fotos en la carpeta `img/` con estos nombres:
-- `hero.jpg` → foto de fondo de la portada
+- `hero.jpg` → foto de la portada
 - `flota-1.jpg` a `flota-5.jpg` → galería de la flota
 
 Si una foto no está, se muestra un recuadro azul con un dibujo de camión.
