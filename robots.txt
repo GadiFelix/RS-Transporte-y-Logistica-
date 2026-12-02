@@ -1,0 +1,4 @@
+# Proyecto en desarrollo: no indexar.
+# Cuando la página se publique oficialmente, borrá este archivo.
+User-agent: *
+Disallow: /
