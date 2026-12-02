@@ -50,6 +50,46 @@ document.getElementById("anio").textContent = new Date().getFullYear();
   document.querySelectorAll(".js-mail-txt").forEach(el => el.textContent = mail);
 })();
 
+// Mapa de cobertura: dibuja las rutas y filtra por región
+(() => {
+  const sec = document.getElementById("cobertura");
+  if (!sec) return;
+  const svg = sec.querySelector(".mapa-svg");
+  sec.querySelectorAll(".ruta").forEach((r, i) => { r.style.setProperty("--len", Math.ceil(r.getTotalLength())); r.style.setProperty("--i", i); });
+  const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducir) sec.querySelectorAll(".ruta").forEach(r => r.style.strokeDashoffset = 0);
+  else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { sec.classList.add("dibujar"); o.disconnect(); } }, { threshold: .25 }).observe(sec);
+  const botones = sec.querySelectorAll(".cob-filtros button");
+  botones.forEach(b => b.addEventListener("click", () => {
+    botones.forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+    const r = b.dataset.r;
+    svg.classList.toggle("filtrado", r !== "todas");
+    svg.querySelectorAll("[data-r]").forEach(el => el.classList.toggle("sel", el.dataset.r === r));
+  }));
+  botones.forEach(x => x.setAttribute("aria-pressed", x.classList.contains("on")));
+})();
+
+// Videos: se cargan recién cuando están por aparecer en pantalla
+(() => {
+  const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ahorro = navigator.connection && navigator.connection.saveData;
+  const cargar = v => { v.querySelectorAll("source[data-src]").forEach(s => { s.src = s.dataset.src; s.removeAttribute("data-src"); }); v.load(); };
+  const videos = document.querySelectorAll(".js-video-fondo, .js-video-auto");
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) {
+      if (v.querySelector("source[data-src]")) {
+        if (v.classList.contains("js-video-fondo") && (reducir || ahorro)) return; // queda la foto fija
+        cargar(v);
+      }
+      if (!reducir) v.play().catch(() => {});
+    } else if (!v.paused) v.pause();
+  }), { rootMargin: "200px 0px", threshold: .15 });
+  videos.forEach(v => io.observe(v));
+  // el video vertical se carga también si alguien toca "play" antes de que aparezca
+  document.querySelectorAll(".js-video-auto").forEach(v => v.addEventListener("play", () => { if (v.querySelector("source[data-src]")) { cargar(v); v.play(); } }, { once: true }));
+})();
+
 // Header sólido al hacer scroll
 const header = document.getElementById("header");
 const onScroll = () => header.classList.toggle("solido", scrollY > 40);
