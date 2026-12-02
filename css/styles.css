@@ -181,7 +181,7 @@ section{padding:110px 0}
 .emp-cta p{flex:1 1 260px;color:var(--texto-2)}
 .emp-cta b{color:#fff}
 .emp-video{justify-self:center;width:100%;max-width:340px;position:relative}
-.emp-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.5);border:1px solid var(--linea)}
+.emp-video video{cursor:pointer;display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.5);border:1px solid var(--linea)}
 .emp-video::before{content:"";position:absolute;left:-14px;top:30px;bottom:30px;width:8px;border-radius:4px;background:var(--amarillo)}
 .emp-video figcaption{text-align:center;color:var(--texto-2);font-size:.88rem;margin-top:12px}
 

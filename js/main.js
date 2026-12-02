@@ -86,8 +86,14 @@ document.getElementById("anio").textContent = new Date().getFullYear();
     } else if (!v.paused) v.pause();
   }), { rootMargin: "200px 0px", threshold: .15 });
   videos.forEach(v => io.observe(v));
-  // el video vertical se carga también si alguien toca "play" antes de que aparezca
-  document.querySelectorAll(".js-video-auto").forEach(v => v.addEventListener("play", () => { if (v.querySelector("source[data-src]")) { cargar(v); v.play(); } }, { once: true }));
+  // el video vertical: sin sonido ni controles; con un toque se pausa o se reanuda
+  document.querySelectorAll(".js-video-auto").forEach(v => {
+    v.muted = true;
+    v.addEventListener("click", () => {
+      if (v.querySelector("source[data-src]")) cargar(v);
+      v.paused ? v.play().catch(() => {}) : v.pause();
+    });
+  });
 })();
 
 // Header sólido al hacer scroll
