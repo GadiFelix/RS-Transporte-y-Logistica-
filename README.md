@@ -1,21 +1,22 @@
 # RS Transporte y Logística — sitio web
 
-Página estática (HTML + CSS + JS en un solo archivo). No necesita instalar nada.
+Página estática: HTML + CSS + JavaScript. No necesita instalar nada.
 
-## Fotos
-Guardá las fotos en la carpeta `img/` con estos nombres:
-- `hero.jpg` → foto de la portada
-- `flota-1.jpg` a `flota-5.jpg` → galería de la flota
+## Archivos
+- `index.html` → contenido y textos de la página
+- `css/styles.css` → diseño (colores, tamaños, espaciados)
+- `js/main.js` → funcionamiento (carrusel de fotos, menú del celular, formulario a WhatsApp)
+- `img/` → fotos e íconos
 
-Si una foto no está, se muestra un recuadro azul con un dibujo de camión.
+## Cambios rápidos
+- **Colores:** al principio de `css/styles.css`, en el bloque `:root{ ... }`.
+- **Textos:** en `index.html` (buscá la frase con Ctrl + F).
+- **WhatsApp:** al principio de `js/main.js`, en `const WHATSAPP = "5493434431008";`.
+- **Fotos:** están en formato `.webp`, en dos tamaños (`hero.webp` y `hero-chica.webp`, etc.).
+  Para cambiar una, reemplazá los dos archivos manteniendo los nombres.
+- **Vista previa al compartir:** cuando la página esté publicada, en `index.html` cambiá
+  `img/compartir.jpg` por la dirección completa (ej.: `https://www.tudominio.com.ar/img/compartir.jpg`).
 
-## Logo
-En `index.html`, buscá el comentario "Reemplazá este bloque por tu logo" y poné `<img src="img/logo.png" ...>`.
-
-## WhatsApp
-Al final de `index.html` está `const WHATSAPP = "5493434431008";`. Cambialo si hace falta (formato: 549 + código de área + número, sin 0 ni 15).
-
-## Subir a GitHub y Vercel
-1. Creá un repositorio en github.com y subí estos archivos (botón "Add file → Upload files").
-2. En vercel.com → "Add New → Project" → importá el repositorio → "Deploy".
-3. Listo. Cada cambio que subas a GitHub se publica solo.
+## Subir a GitHub
+Subí todo el contenido de esta carpeta (`index.html`, `README.md` y las carpetas `css`, `js` e `img`)
+con "Add file → Upload files → Commit changes".

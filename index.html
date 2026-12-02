@@ -4,243 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RS Transporte y Logística | Respondemos trabajando</title>
-<meta name="description" content="RS Transporte es una empresa de transporte y logística. Cargas generales, bateas volcadoras y fletes a medida.">
+<meta name="description" content="RS Transporte: transporte de arena y piedra en bateas volcadoras y cargas generales. Desde Paraná, Entre Ríos, a todo el país. Más de 10 años de trayectoria.">
 <meta name="theme-color" content="#0e1013">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<!-- Vista previa al compartir el link (WhatsApp, Facebook, etc.).
+     Cuando la página esté publicada, cambiá "img/compartir.jpg" por la dirección completa,
+     por ejemplo: https://www.tudominio.com.ar/img/compartir.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="RS Transporte y Logística">
+<meta property="og:title" content="RS Transporte y Logística | Respondemos trabajando">
+<meta property="og:description" content="Transporte de arena, piedra y cargas generales con flota propia. Desde Paraná, Entre Ríos, a todo el país. Más de 10 años de trayectoria.">
+<meta property="og:image" content="img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --negro:#0e1013; --carbon:#181b20; --carbon-2:#21252c; --linea:#2d323b;
-  --azul:#1f6fdc; --azul-2:#3d8ff5; --marino:#0d2547;
-  --amarillo:#ffc21a; --amarillo-2:#ffd451; --verde:#22c55e; --verde-osc:#15803d;
-  --texto:#eef1f5; --texto-2:#a3adba;
-  --radio:14px; --max:1200px; --sombra:0 14px 34px rgba(0,0,0,.35);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Barlow',system-ui,sans-serif;background:var(--negro);color:var(--texto);line-height:1.6;-webkit-font-smoothing:antialiased}
-img,svg{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--amarillo);color:var(--negro);padding:8px 14px;border-radius:8px;z-index:100}
-.skip:focus{left:8px}
-
-.display{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;line-height:.95;letter-spacing:-.5px;color:#fff}
-.eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:3px;font-size:.85rem;color:var(--amarillo);display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:28px;height:4px;background:var(--amarillo);transform:skewX(-20deg)}
-h2.display{font-size:clamp(2.2rem,5vw,3.6rem);margin:12px 0 16px}
-.lead{color:var(--texto-2);font-size:1.1rem;max-width:620px}
-.azul{color:var(--azul-2)}
-.subrayado{background:linear-gradient(transparent 70%,var(--amarillo) 70%,var(--amarillo) 92%,transparent 92%);padding:0 4px}
-
-.btn{display:inline-flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:.5px;text-transform:uppercase;padding:14px 26px;border-radius:10px;border:2px solid transparent;transition:.2s;cursor:pointer}
-.btn-primario{background:var(--azul);color:#fff}
-.btn-primario:hover{background:var(--azul-2);transform:translateY(-2px)}
-.btn-borde{border-color:rgba(255,255,255,.4);color:#fff}
-.btn-borde:hover{border-color:var(--amarillo);color:var(--amarillo)}
-.btn-amarillo{background:var(--amarillo);color:var(--negro)}
-.btn-amarillo:hover{background:var(--amarillo-2);transform:translateY(-2px)}
-.btn-wa{background:var(--verde);color:#052e14}
-.btn-wa:hover{filter:brightness(1.08);transform:translateY(-2px)}
-.btn svg{width:20px;height:20px}
-
-/* Header */
-header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
-header.solido{background:rgba(14,16,19,.94);backdrop-filter:blur(10px);border-bottom:3px solid var(--amarillo)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-rs{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;font-size:2.1rem;line-height:1;letter-spacing:-1px;color:#fff}
-.logo-rs span{color:var(--azul-2)}
-.logo-txt{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;line-height:1.2;border-left:3px solid var(--amarillo);padding-left:10px;color:var(--texto-2)}
-.logo-txt b{color:#fff;font-weight:700;display:block}
-.menu{display:flex;gap:30px;align-items:center;list-style:none}
-.menu a{font-weight:600;font-size:.98rem;color:#d5dbe3;transition:.2s}
-.menu a:not(.btn):hover{color:var(--amarillo)}
-.menu .btn{padding:10px 18px;font-size:1rem}
-.menu a.btn-amarillo{color:var(--negro)}
-.burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
-.burger svg{width:30px;height:30px}
-
-/* Hero */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;
-  background:radial-gradient(circle at 80% 30%,rgba(31,111,220,.35) 0%,transparent 50%),var(--negro)}
-.hero::before{content:"";position:absolute;right:-140px;bottom:-140px;width:460px;height:460px;border-radius:50%;border:44px solid var(--amarillo);opacity:.12}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-top:90px;width:100%;position:relative}
-.hero h1{font-size:clamp(2.6rem,10.5vw,6.6rem);white-space:nowrap;margin:18px 0 22px}
-.hero h1 .l2{display:block;color:var(--azul-2)}
-.hero p{font-size:1.2rem;color:var(--texto-2);max-width:520px;margin-bottom:34px}
-.hero-btns{display:flex;flex-wrap:wrap;gap:14px}
-.badges{display:flex;flex-wrap:wrap;gap:26px;margin-top:44px;padding-top:26px;border-top:1px solid var(--linea)}
-.badge{display:flex;align-items:center;gap:10px;font-weight:600;color:#dbe1e8;font-size:.95rem}
-.badge svg{width:22px;height:22px;color:var(--verde)}
-.hero-art{min-width:0;position:relative}
-.hero-foto{position:relative;height:min(640px,72vh);clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);border-radius:0 18px 18px 0;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5)}
-.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:30% 60%}
-.hero-art::before{content:"";position:absolute;left:3%;top:6%;bottom:-6%;width:16px;background:var(--amarillo);transform:skewX(-8deg);z-index:-1}
-.hero-sello{position:absolute;left:-6%;bottom:8%;background:var(--carbon);border:1px solid var(--linea);border-radius:14px;padding:16px 20px;box-shadow:var(--sombra);display:flex;align-items:center;gap:14px;z-index:2}
-.hero-sello b{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;color:#fff;display:block;line-height:1.1}
-.hero-sello small{color:var(--texto-2)}
-.hero-sello span.ico{width:44px;height:44px;border-radius:10px;background:var(--amarillo);display:grid;place-items:center}
-.hero-sello svg{width:24px;height:24px;color:var(--negro)}
-.camion{animation:rodar 1.2s ease-out both}
-@keyframes rodar{from{transform:translateX(120px);opacity:0}to{transform:none;opacity:1}}
-
-/* Franja */
-.franja{background:var(--amarillo);overflow:hidden;white-space:nowrap;padding:14px 0;transform:skewY(-1.5deg);margin:-10px 0 0;position:relative;z-index:3}
-.franja-in{display:inline-flex;gap:46px;animation:scroll 28s linear infinite;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;font-size:1.5rem;text-transform:uppercase;color:var(--negro)}
-.franja-in span::after{content:"/";margin-left:46px;color:var(--azul)}
-@keyframes scroll{to{transform:translateX(-50%)}}
-
-section{padding:110px 0}
-
-/* Servicios: bloque azul */
-#servicios{background:linear-gradient(160deg,var(--azul) 0%,#164fa6 100%);margin-top:-14px;padding-top:130px}
-#servicios .eyebrow{color:var(--amarillo-2)}
-#servicios .azul{color:var(--amarillo)}
-#servicios .lead{color:rgba(255,255,255,.85)}
-.serv-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
-.serv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.serv{background:var(--negro);border-radius:var(--radio);padding:32px 26px;position:relative;overflow:hidden;transition:.3s;box-shadow:var(--sombra)}
-.serv::before{content:"";position:absolute;left:0;top:0;height:5px;width:100%;background:var(--amarillo);transform:scaleX(.25);transform-origin:left;transition:.4s}
-.serv:hover{transform:translateY(-6px)}
-.serv:hover::before{transform:none}
-.serv-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;font-size:3.2rem;color:rgba(255,255,255,.07);position:absolute;right:18px;top:6px}
-.serv-ico{width:54px;height:54px;border-radius:12px;background:var(--azul);display:grid;place-items:center;margin-bottom:22px}
-.serv:nth-child(even) .serv-ico{background:var(--amarillo)}
-.serv-ico svg{width:28px;height:28px;color:#fff}
-.serv:nth-child(even) .serv-ico svg{color:var(--negro)}
-.serv h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.55rem;margin-bottom:8px;line-height:1.1;color:#fff}
-.serv p{color:var(--texto-2);font-size:.97rem}
-
-/* Flota: carbón */
-.flota{background:var(--carbon)}
-.flota-resumen{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
-.fr-item{display:flex;align-items:center;gap:14px;background:var(--carbon-2);border:1px solid var(--linea);border-radius:14px;padding:14px 22px 14px 14px}
-.fr-num{width:52px;height:52px;border-radius:12px;background:var(--amarillo);color:var(--negro);display:grid;place-items:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;font-size:2rem}
-.fr-num.azul-bg{background:var(--azul);color:#fff}
-.fr-num svg{width:26px;height:26px}
-.fr-item b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;color:#fff;line-height:1.1}
-.fr-item small{color:var(--texto-2)}
-.flota-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:16px;margin-top:50px}
-.foto{border-radius:var(--radio);overflow:hidden;position:relative;background:linear-gradient(135deg,#243a5c,#16191e);box-shadow:var(--sombra)}
-.foto:first-child{grid-row:span 2}
-.foto img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;transition:.5s}
-.foto:hover img{transform:scale(1.05)}
-.foto .ph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.2)}
-.foto .ph svg{width:60%;max-width:260px}
-.foto figcaption{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:40px 20px 18px;background:linear-gradient(0deg,rgba(0,0,0,.88),transparent);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.25rem;color:#fff}
-.foto figcaption small{display:table;font-family:'Barlow',sans-serif;font-weight:700;font-size:.72rem;color:var(--negro);background:var(--amarillo);padding:2px 8px;border-radius:4px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
-
-/* Empresa: negro */
-#empresa{background:var(--negro)}
-.emp-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.valores{display:grid;gap:18px;margin-top:34px}
-.valor{display:flex;gap:18px;align-items:flex-start}
-.valor-check{flex:none;width:34px;height:34px;border-radius:50%;background:var(--verde);display:grid;place-items:center}
-.valor-check svg{width:18px;height:18px;color:#052e14}
-.valor h4{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:700;line-height:1.2;color:#fff}
-.valor p{color:var(--texto-2);font-size:.95rem}
-.emp-card{background:linear-gradient(150deg,var(--azul) 0%,var(--marino) 100%);border-radius:20px;padding:50px 44px;position:relative;overflow:hidden}
-.emp-card::after{content:"RS";position:absolute;right:-20px;bottom:-60px;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;font-size:16rem;color:rgba(255,255,255,.08);line-height:1}
-.emp-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:8px;background:var(--amarillo)}
-.emp-card .display{font-size:clamp(2.4rem,4.5vw,3.4rem);margin-bottom:20px}
-.emp-card p{color:rgba(255,255,255,.85);font-size:1.08rem;max-width:400px;margin-bottom:30px;position:relative;z-index:1}
-.emp-card .btn{position:relative;z-index:1}
-
-/* Pasos: marino */
-.pasos-sec{background:var(--marino);position:relative;overflow:hidden}
-.pasos-sec::after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:var(--azul);opacity:.3}
-.pasos-sec .azul{color:var(--amarillo)}
-.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;position:relative;z-index:1}
-.paso{padding:0 34px;border-left:1px solid rgba(255,255,255,.15)}
-.paso:first-child{border-left:0;padding-left:0}
-.paso-n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-style:italic;font-size:4.5rem;line-height:1;color:var(--amarillo);margin-bottom:12px}
-.paso h3{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:700;margin-bottom:8px}
-.paso p{color:rgba(255,255,255,.72)}
-
-/* CTA amarilla */
-.cta{padding:90px 0 0;background:var(--carbon)}
-.cta-box{background:var(--amarillo);border-radius:20px;padding:56px 60px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;position:relative;overflow:hidden}
-.cta-box::before{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:34px solid rgba(0,0,0,.07)}
-.cta-box .display{font-size:clamp(2rem,4.5vw,3.2rem);color:var(--negro)}
-.cta-box .azul{color:var(--azul)}
-.cta-box .eyebrow{color:var(--negro)}
-.cta-box .eyebrow::before{background:var(--negro)}
-.cta-box .btn{position:relative;background:var(--negro);color:#fff}
-.cta-box .btn:hover{background:#000}
-
-/* Contacto: carbón */
-#contacto{background:var(--carbon)}
-.cont-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;margin-top:20px}
-.datos{display:grid;gap:16px;margin-top:30px}
-.dato{display:flex;gap:16px;align-items:center;background:var(--carbon-2);border:1px solid var(--linea);border-radius:12px;padding:18px 20px;transition:.2s}
-a.dato:hover{border-color:var(--amarillo)}
-.dato svg{width:24px;height:24px;color:var(--amarillo);flex:none}
-.dato small{display:block;color:var(--texto-2);font-size:.82rem;text-transform:uppercase;letter-spacing:1px}
-.dato b{font-weight:600;color:#fff}
-form{background:var(--negro);border:1px solid var(--linea);border-top:6px solid var(--azul);border-radius:20px;padding:40px;box-shadow:var(--sombra)}
-.campos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.campo{display:flex;flex-direction:column;gap:7px}
-.campo.full{grid-column:1/-1}
-label{font-size:.88rem;font-weight:600;color:#d5dbe3}
-input,select,textarea{font:inherit;background:var(--carbon-2);border:1px solid var(--linea);border-radius:10px;padding:13px 15px;color:#fff;transition:.2s}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amarillo);box-shadow:0 0 0 3px rgba(255,194,26,.18)}
-textarea{min-height:120px;resize:vertical}
-.error{color:#ff7a7a;font-size:.82rem;min-height:1em}
-form .btn{margin-top:24px;width:100%;justify-content:center}
-.nota{color:var(--texto-2);font-size:.85rem;text-align:center;margin-top:12px}
-
-/* Footer */
-footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--amarillo)}
-.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
-.foot-grid h5{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;color:var(--amarillo)}
-.foot-grid ul{list-style:none;display:grid;gap:8px}
-.foot-grid li a{color:var(--texto-2)}
-.foot-grid li a:hover{color:#fff}
-.foot-grid p{color:var(--texto-2);max-width:320px;margin-top:16px}
-.redes{display:flex;gap:12px;margin-top:20px}
-.redes a{width:42px;height:42px;border-radius:10px;border:1px solid var(--linea);display:grid;place-items:center;transition:.2s}
-.redes a:hover{background:var(--amarillo);border-color:var(--amarillo);color:var(--negro)}
-.redes svg{width:20px;height:20px}
-.copy{border-top:1px solid var(--linea);margin-top:44px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--texto-2);font-size:.88rem}
-
-.wa-flot{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--verde);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:.2s}
-.wa-flot:hover{transform:scale(1.08)}
-.wa-flot svg{width:32px;height:32px;color:#fff}
-
-.rev{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.2,.7,.2,1)}
-.rev.vis{opacity:1;transform:none}
-
-@media(max-width:1100px){
-  .serv-grid{grid-template-columns:1fr 1fr}
-  .hero-grid,.emp-grid,.cont-grid{grid-template-columns:1fr}
-  .hero-art{margin-top:10px}
-  .hero-art::before{display:none}
-  .hero-foto{height:380px;clip-path:none;border-radius:16px}
-  .hero-sello{left:16px;bottom:16px}
-  .hero{min-height:auto;padding-bottom:70px}
-  .flota-grid{grid-template-columns:1fr 1fr;grid-template-rows:300px 220px 220px}
-  .foto:first-child{grid-column:span 2;grid-row:auto}
-}
-@media(max-width:760px){
-  .hero h1{white-space:normal}
-  .menu{position:fixed;inset:78px 0 auto 0;flex-direction:column;background:var(--negro);padding:30px 24px;gap:22px;border-bottom:3px solid var(--amarillo);transform:translateY(-130%);transition:.3s}
-  .menu.abierto{transform:none}
-  .burger{display:block}
-  section{padding:80px 0}
-  #servicios{padding-top:100px}
-  .serv-grid,.pasos,.campos,.foot-grid{grid-template-columns:1fr}
-  .paso{border-left:0;border-top:1px solid rgba(255,255,255,.15);padding:26px 0 0}
-  .paso:first-child{border-top:0;padding-top:0}
-  .pasos{gap:26px}
-  .flota-grid{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:240px}
-  .foto:first-child{grid-column:auto}
-  .cta-box,form{padding:34px 26px}
-  .hero-foto{height:300px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
-</style>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap"></noscript>
+<link rel="preload" as="image" href="img/portada-batea-chica.webp" imagesrcset="img/portada-batea-chica.webp 760w, img/portada-batea.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -248,7 +33,7 @@ footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--am
 <!-- ===== HEADER ===== -->
 <header id="header">
   <div class="wrap nav">
-    <a href="#" class="logo" aria-label="RS Transporte - inicio">
+    <a href="#" class="logo">
       <!-- Reemplazá este bloque por tu logo: <img src="img/logo.png" alt="RS Transporte" height="44"> -->
       <span class="logo-rs">R<span>S</span></span>
       <span class="logo-txt"><b>Transporte</b>y logística</span>
@@ -260,6 +45,7 @@ footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--am
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#flota">Flota</a></li>
       <li><a href="#empresa">Empresa</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
       <li><a href="#contacto">Contacto</a></li>
       <li><a href="#contacto" class="btn btn-amarillo">Pedir cotización</a></li>
     </ul>
@@ -269,37 +55,62 @@ footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--am
 <main id="contenido">
 
 <!-- ===== HERO ===== -->
-<section class="hero">
+<section class="hero" id="inicio">
+  <div class="hero-bg" id="slider" aria-label="Fotos de la flota de RS Transporte">
+    <img class="activa" fetchpriority="high" src="img/portada-batea.webp" srcset="img/portada-batea-chica.webp 760w, img/portada-batea.webp 1600w" sizes="100vw" width="1600" height="900" alt="Mercedes-Benz 1634 de RS Transporte con batea volcadora en obra vial" style="object-position:20% 60%">
+    <img data-src="img/portada-3.webp" data-srcset="img/portada-3-chica.webp 673w, img/portada-3.webp 1133w" sizes="100vw" width="1133" height="1280" alt="Playón con camiones y batea volcadora de RS Transporte" style="object-position:58% 55%">
+    <img data-src="img/hero.webp" data-srcset="img/hero-chica.webp 689w, img/hero.webp 1200w" sizes="100vw" width="1200" height="1323" alt="Iveco blanco de RS Transporte con semirremolque y lona" style="object-position:40% 60%">
+    <img data-src="img/portada-1.webp" data-srcset="img/portada-1-chica.webp 760w, img/portada-1.webp 1280w" sizes="100vw" width="1280" height="960" alt="Iveco azul de RS Transporte con semirremolque y lona azul" style="object-position:45% 70%">
+    <img data-src="img/portada-4.webp" data-srcset="img/portada-4-chica.webp 760w, img/portada-4.webp 1280w" sizes="100vw" width="1280" height="960" alt="Iveco azul cargado en ruta" style="object-position:48% 45%">
+    <img data-src="img/portada-5.webp" data-srcset="img/portada-5-chica.webp 570w, img/portada-5.webp 960w" sizes="100vw" width="960" height="1280" alt="Tanque de combustible en la base de RS Transporte" style="object-position:45% 60%">
+  </div>
+
   <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">Transporte y logística</span>
+    <div class="hero-txt">
+      <span class="eyebrow">Transporte y logística · Paraná, Entre Ríos</span>
       <h1 class="display">Respondemos <span class="l2"><span class="subrayado">trabajando...</span></span></h1>
-      <p>Llevamos tu carga a destino con flota propia, choferes con experiencia y seguimiento de punta a punta.</p>
+      <p>Transporte de arena, piedra y cargas generales con flota propia. Salimos desde Paraná y llegamos a todo el país.</p>
       <div class="hero-btns">
         <a href="#" class="btn btn-wa js-wa">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
           Escribinos por WhatsApp
         </a>
-        <a href="#servicios" class="btn btn-borde">Ver servicios</a>
-      </div>
-      <div class="badges">
-        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Cargas aseguradas</span>
-        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="7" width="14" height="10" rx="1"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Flota propia</span>
-        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Respuesta rápida</span>
+        <a href="#flota" class="btn btn-borde">Conocé la flota</a>
       </div>
     </div>
 
-    <div class="hero-art camion">
-      <div class="hero-foto"><img src="img/hero.jpg" alt="Camión Iveco de RS Transporte con semirremolque y lona"></div>
-      <div class="hero-sello"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="7" width="14" height="10" rx="1"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><div><b>Flota propia</b><small>Unidades Iveco</small></div></div>
+    <div class="hero-cards">
+      <a class="hcard" href="#servicios">
+        <span class="hcard-tit">Arena y piedra</span>
+        <span class="hcard-txt">Bateas volcadoras para obras, corralones y canteras, con descarga rápida.</span>
+        <span class="hcard-link">Ver servicios →</span>
+      </a>
+      <a class="hcard" href="#flota">
+        <span class="hcard-tit">Cargas generales</span>
+        <span class="hcard-txt">Semirremolques con barandas y lona, desde Paraná a cualquier provincia.</span>
+        <span class="hcard-link">Conocé la flota →</span>
+      </a>
+      <div class="slider-ctrl">
+        <button type="button" class="pausa" id="pausa" aria-label="Pausar fotos" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="i-pausa" x="6" y="5" width="4" height="14" rx="1"/><rect class="i-pausa" x="14" y="5" width="4" height="14" rx="1"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+        <div class="puntos" id="puntos"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats" aria-label="RS en números">
+    <div class="wrap stats">
+      <div class="stat"><b>+10 años</b><span>de trayectoria</span></div>
+      <div class="stat"><b>+10 unidades</b><span>de flota propia</span></div>
+      <div class="stat"><b>Todo el país</b><span>viajamos a cualquier provincia</span></div>
+      <div class="stat"><b>Paraná</b><span>Entre Ríos, nuestra base</span></div>
     </div>
   </div>
 </section>
 
 <div class="franja" aria-hidden="true">
   <div class="franja-in">
-    <span>Cargas generales</span><span>Bateas volcadoras</span><span>Áridos</span><span>Logística</span><span>Fletes a medida</span><span>Respondemos trabajando</span>
-    <span>Cargas generales</span><span>Bateas volcadoras</span><span>Áridos</span><span>Logística</span><span>Fletes a medida</span><span>Respondemos trabajando</span>
+    <span>Arena</span><span>Piedra</span><span>Bateas volcadoras</span><span>Cargas generales</span><span>Desde Paraná a todo el país</span><span>Respondemos trabajando</span>
+    <span>Arena</span><span>Piedra</span><span>Bateas volcadoras</span><span>Cargas generales</span><span>Desde Paraná a todo el país</span><span>Respondemos trabajando</span>
   </div>
 </div>
 
@@ -311,20 +122,20 @@ footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--am
         <span class="eyebrow">Servicios</span>
         <h2 class="display">Lo que <span class="azul">movemos</span></h2>
       </div>
-      <p class="lead">Soluciones de transporte para empresas, obras y productores. Cada viaje, planificado y cumplido.</p>
+      <p class="lead">Nuestra especialidad es el transporte de arena y piedra en bateas volcadoras, para obras, corralones y canteras.</p>
     </div>
     <div class="serv-grid">
       <article class="serv rev">
         <span class="serv-num">01</span>
-        <div class="serv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="7" width="14" height="10" rx="1"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
-        <h3>Cargas generales</h3>
-        <p>Semirremolques con barandas y lona para mercadería paletizada, bolsas y carga suelta.</p>
+        <div class="serv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17h18M5 17l2-9h10l2 9"/><path d="M7 8l-3-4M17 8l3-4"/></svg></div>
+        <h3>Arena y piedra</h3>
+        <p>Áridos en bateas volcadoras: 3 Mercedes-Benz 1634 con batea, y los Iveco también se enganchan a bateas. Descarga rápida en obra.</p>
       </article>
       <article class="serv rev">
         <span class="serv-num">02</span>
-        <div class="serv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17h18M5 17l2-9h10l2 9"/><path d="M7 8l-3-4M17 8l3-4"/></svg></div>
-        <h3>Bateas volcadoras</h3>
-        <p>Contamos con 3 Mercedes-Benz 1634 con batea volcadora para áridos, arena, piedra y material de obra.</p>
+        <div class="serv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="7" width="14" height="10" rx="1"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+        <h3>Cargas generales</h3>
+        <p>Semirremolques con barandas y lona para mercadería paletizada, bolsas y carga suelta.</p>
       </article>
       <article class="serv rev">
         <span class="serv-num">03</span>
@@ -351,35 +162,30 @@ footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--am
       <p class="lead">Unidades propias, mantenidas y preparadas para cada tipo de carga.</p>
       <div class="flota-resumen">
         <div class="fr-item"><span class="fr-num">3</span><div><b>Mercedes-Benz 1634</b><small>Con batea volcadora</small></div></div>
-        <div class="fr-item"><span class="fr-num azul-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="7" width="14" height="10" rx="1"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><div><b>Iveco</b><small>Semirremolques con barandas y lona</small></div></div>
+        <div class="fr-item"><span class="fr-num azul-bg">2</span><div><b>Iveco</b><small>Semirremolques con barandas y lona, o con batea</small></div></div>
       </div>
     </div>
     <!-- Para usar tus fotos: guardalas en /img con estos nombres (flota-1.jpg, etc.) -->
     <div class="flota-grid">
       <figure class="foto rev">
-        <div class="ph"><svg viewBox="0 0 100 50" fill="currentColor"><rect x="2" y="12" width="60" height="26"/><path d="M64 38V20h18l10 10v8z"/><circle cx="14" cy="42" r="5"/><circle cx="28" cy="42" r="5"/><circle cx="72" cy="42" r="5"/><circle cx="86" cy="42" r="5"/></svg></div>
-        <img src="img/flota-1.jpg" alt="Camión con semirremolque cargado de pallets" loading="lazy" onerror="this.remove()">
+        <img src="img/flota-1.webp" srcset="img/flota-1-chica.webp 760w, img/flota-1.webp 1311w" sizes="(max-width:760px) 92vw, 46vw" width="1311" height="1232" alt="Camión con semirremolque cargado de pallets" loading="lazy">
         <figcaption><small>Cargas paletizadas</small>Semirremolque con barandas</figcaption>
       </figure>
       <figure class="foto rev">
-        <div class="ph"><svg viewBox="0 0 100 50" fill="currentColor"><path d="M4 18h56l-6 20H10z"/><path d="M64 38V20h18l10 10v8z"/><circle cx="20" cy="42" r="5"/><circle cx="72" cy="42" r="5"/><circle cx="86" cy="42" r="5"/></svg></div>
-        <img src="img/flota-2.jpg" alt="Camión Iveco blanco cargado de pallets" loading="lazy" onerror="this.remove()">
+        <img src="img/flota-2.webp" srcset="img/flota-2-chica.webp 597w, img/flota-2.webp 940w" sizes="(max-width:760px) 92vw, 46vw" width="940" height="1197" alt="Camión Iveco blanco cargado de pallets" loading="lazy">
         <figcaption><small>Flota propia</small>Unidades Iveco</figcaption>
       </figure>
       <figure class="foto rev">
-        <div class="ph"><svg viewBox="0 0 100 50" fill="currentColor"><path d="M30 38V14h30l14 14v10z"/><circle cx="42" cy="42" r="5"/><circle cx="64" cy="42" r="5"/></svg></div>
-        <img src="img/flota-3.jpg" alt="Camión con lona azul de noche en ruta" loading="lazy" onerror="this.remove()">
+        <img src="img/flota-3.webp" srcset="img/flota-3-chica.webp 760w, img/flota-3.webp 1322w" sizes="(max-width:760px) 92vw, 46vw" width="1322" height="982" alt="Camión con lona azul de noche en ruta" loading="lazy">
         <figcaption><small>En ruta</small>De día y de noche</figcaption>
       </figure>
       <figure class="foto rev">
-        <div class="ph"><svg viewBox="0 0 100 50" fill="currentColor"><rect x="2" y="12" width="60" height="26"/><path d="M64 38V20h18l10 10v8z"/><circle cx="14" cy="42" r="5"/><circle cx="72" cy="42" r="5"/><circle cx="86" cy="42" r="5"/></svg></div>
-        <img src="img/flota-4.jpg" alt="Camión cargando en ruta con pala cargadora" loading="lazy" onerror="this.remove()">
+        <img src="img/flota-4.webp" srcset="img/flota-4-chica.webp 760w, img/flota-4.webp 1316w" sizes="(max-width:760px) 92vw, 46vw" width="1316" height="1205" alt="Camión cargando en ruta con pala cargadora" loading="lazy">
         <figcaption><small>Obra</small>Carga en ruta</figcaption>
       </figure>
       <figure class="foto rev">
-        <div class="ph"><svg viewBox="0 0 100 50" fill="currentColor"><path d="M4 18h56l-6 20H10z"/><path d="M64 38V20h18l10 10v8z"/><circle cx="20" cy="42" r="5"/><circle cx="72" cy="42" r="5"/><circle cx="86" cy="42" r="5"/></svg></div>
-        <img src="img/flota-5.jpg" alt="Mercedes-Benz 1634 con batea volcadora en obra vial al atardecer" loading="lazy" onerror="this.remove()">
-        <figcaption><small>Áridos</small>Mercedes-Benz 1634 con batea</figcaption>
+        <img src="img/portada-2.webp" srcset="img/portada-2-chica.webp 427w, img/portada-2.webp 720w" sizes="(max-width:760px) 92vw, 46vw" width="720" height="1280" alt="Dos Mercedes-Benz 1634 de la flota de RS Transporte" loading="lazy" style="object-position:50% 60%">
+        <figcaption><small>Áridos</small>Mercedes-Benz 1634 para batea</figcaption>
       </figure>
     </div>
   </div>
@@ -391,11 +197,11 @@ footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--am
     <div class="rev">
       <span class="eyebrow">La empresa</span>
       <h2 class="display">Trabajo serio, <span class="azul">kilómetro a kilómetro</span></h2>
-      <p class="lead">RS Transporte es una empresa de transporte y logística. Nos mueve cumplir con cada cliente: salir a tiempo, cuidar la carga y estar siempre disponibles.</p>
+      <p class="lead">RS Transporte es una empresa de transporte y logística con más de 10 años de trabajo. Somos de Paraná, Entre Ríos, y llevamos arena y piedra a obras de todo el país. Nos mueve cumplir con cada cliente: salir a tiempo, cuidar la carga y estar siempre disponibles.</p>
       <div class="valores">
-        <div class="valor"><span class="valor-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><div><h4>Cumplimiento</h4><p>Respetamos tiempos de carga y entrega.</p></div></div>
-        <div class="valor"><span class="valor-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><div><h4>Comunicación directa</h4><p>Hablás con nosotros, sin intermediarios.</p></div></div>
-        <div class="valor"><span class="valor-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><div><h4>Equipos en condiciones</h4><p>Mantenimiento constante de toda la flota.</p></div></div>
+        <div class="valor"><span class="valor-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><div><h3>Cumplimiento</h3><p>Respetamos tiempos de carga y entrega.</p></div></div>
+        <div class="valor"><span class="valor-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><div><h3>Comunicación directa</h3><p>Hablás con nosotros, sin intermediarios.</p></div></div>
+        <div class="valor"><span class="valor-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><div><h3>Equipos en condiciones</h3><p>Mantenimiento constante de toda la flota.</p></div></div>
       </div>
     </div>
     <div class="emp-card rev">
@@ -437,6 +243,23 @@ footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--am
   </div>
 </section>
 
+<!-- ===== PREGUNTAS FRECUENTES ===== -->
+<section id="preguntas" class="faq-sec">
+  <div class="wrap faq-grid">
+    <div class="rev">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 class="display">Lo que más <span class="azul">nos consultan</span></h2>
+      <p class="lead">¿Tenés otra duda? Escribinos por WhatsApp y te respondemos.</p>
+    </div>
+    <div class="faq rev">
+      <details open><summary>¿A qué zonas viajan?</summary><p>Somos de Paraná, Entre Ríos, y viajamos a todo el país.</p></details>
+      <details><summary>¿Qué materiales transportan?</summary><p>Nuestra especialidad son los áridos: arena y piedra, en bateas volcadoras. También hacemos cargas generales con semirremolques con barandas y lona.</p></details>
+      <details><summary>¿Con qué equipos trabajan?</summary><p>Tenemos más de 10 unidades propias. Entre ellas, 3 Mercedes-Benz 1634 con batea volcadora y 2 Iveco, que pueden ir con semirremolque con barandas o engancharse a una batea.</p></details>
+      <details><summary>¿Cómo pido una cotización?</summary><p>Completá el formulario de esta página o escribinos por WhatsApp. Pasanos el origen, el destino, el material y la cantidad aproximada.</p></details>
+    </div>
+  </div>
+</section>
+
 <!-- ===== CONTACTO ===== -->
 <section id="contacto">
   <div class="wrap cont-grid">
@@ -446,7 +269,7 @@ footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--am
       <p class="lead">Completá el formulario y se abre WhatsApp con tu consulta lista para enviar.</p>
       <div class="datos">
         <a class="dato js-wa" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><small>Teléfono / WhatsApp</small><b>343 443-1008</b></div></a>
-        <a class="dato" href="mailto:planetazanni@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><div><small>Email</small><b>planetazanni@gmail.com</b></div></a>
+        <a class="dato js-mail" href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><div><small>Email</small><b class="js-mail-txt">planetazanni [arroba] gmail.com</b></div></a>
         <a class="dato" href="https://www.instagram.com/rslogisticaytransporte/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><div><small>Instagram</small><b>@rslogisticaytransporte</b></div></a>
       </div>
     </div>
@@ -460,9 +283,15 @@ footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--am
         <div class="campo full"><label for="tipo">Tipo de carga</label>
           <select id="tipo" name="tipo">
             <option value="">Elegí una opción</option>
-            <option>Carga general</option><option>Áridos / batea volcadora</option><option>Logística / distribución</option><option>Otro</option>
+            <option>Arena</option><option>Piedra</option><option>Otros áridos</option><option>Carga general</option><option>Otro</option>
           </select><span class="error"></span></div>
-        <div class="campo full"><label for="msj">Detalle (opcional)</label><textarea id="msj" name="msj" placeholder="Peso aproximado, fecha, etc."></textarea></div>
+        <div class="campo"><label for="cant">Cantidad aproximada</label><input id="cant" name="cant" placeholder="Ej.: 30 toneladas o 20 m³"><span class="error"></span></div>
+        <div class="campo"><label for="fecha">Fecha estimada</label><input id="fecha" name="fecha" type="date"><span class="error"></span></div>
+        <div class="campo full"><label for="frec">Frecuencia</label>
+          <select id="frec" name="frec">
+            <option>Un solo viaje</option><option>Varios viajes</option><option>Semanal</option><option>Mensual</option><option>A convenir</option>
+          </select><span class="error"></span></div>
+        <div class="campo full"><label for="msj">Detalle (opcional)</label><textarea id="msj" name="msj" placeholder="Dirección de obra, horario de descarga, etc."></textarea></div>
       </div>
       <button type="submit" class="btn btn-primario">Enviar consulta</button>
       <p class="nota">Se abre WhatsApp con tus datos. No guardamos información.</p>
@@ -477,14 +306,14 @@ footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--am
     <div class="foot-grid">
       <div>
         <a href="#" class="logo"><span class="logo-rs">R<span>S</span></span><span class="logo-txt"><b>Transporte</b>y logística</span></a>
-        <p>Empresa de transporte y logística. Respondemos trabajando.</p>
+        <p>Transporte de arena, piedra y cargas generales. Desde Paraná, Entre Ríos, a todo el país. Respondemos trabajando.</p>
         <div class="redes">
           <a href="https://www.instagram.com/rslogisticaytransporte/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
           <a href="#" class="js-wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 12.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.9-1.9-3.9-3.4-.2-.3 0-.5.5-1.1.2-.2.3-.4.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.3 0-.8.1-1.1.5-.4.4-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg></a>
         </div>
       </div>
-      <div><h5>Navegación</h5><ul><li><a href="#servicios">Servicios</a></li><li><a href="#flota">Flota</a></li><li><a href="#empresa">Empresa</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
-      <div><h5>Contacto</h5><ul><li><a href="#" class="js-wa">343 443-1008</a></li><li><a href="mailto:planetazanni@gmail.com">planetazanni@gmail.com</a></li></ul></div>
+      <div><h2 class="foot-tit">Navegación</h2><ul><li><a href="#servicios">Servicios</a></li><li><a href="#flota">Flota</a></li><li><a href="#empresa">Empresa</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      <div><h2 class="foot-tit">Contacto</h2><ul><li><a href="#" class="js-wa">343 443-1008</a></li><li><a class="js-mail js-mail-txt" href="#contacto">planetazanni [arroba] gmail.com</a></li></ul></div>
     </div>
     <div class="copy"><span>© <span id="anio"></span> RS Transporte y Logística</span><span>Todos los derechos reservados</span></div>
   </div>
@@ -494,49 +323,6 @@ footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--am
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 12.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.9-1.9-3.9-3.4-.2-.3 0-.5.5-1.1.2-.2.3-.4.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.3 0-.8.1-1.1.5-.4.4-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
 </a>
 
-<script>
-// ====== CONFIGURACIÓN: cambiá acá el número de WhatsApp (formato internacional sin +) ======
-const WHATSAPP = "5493434431008";
-const MSJ_DEFAULT = "Hola RS Transporte, quiero hacer una consulta.";
-
-const waUrl = (txt) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`;
-document.querySelectorAll(".js-wa").forEach(a => { a.href = waUrl(MSJ_DEFAULT); a.target = "_blank"; a.rel = "noopener"; });
-document.getElementById("anio").textContent = new Date().getFullYear();
-
-// Header sólido al hacer scroll
-const header = document.getElementById("header");
-const onScroll = () => header.classList.toggle("solido", scrollY > 40);
-addEventListener("scroll", onScroll); onScroll();
-
-// Menú celular
-const burger = document.getElementById("burger"), menu = document.getElementById("menu");
-burger.addEventListener("click", () => {
-  const abierto = menu.classList.toggle("abierto");
-  burger.setAttribute("aria-expanded", abierto);
-});
-menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("abierto")));
-
-// Animación de aparición
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll(".rev").forEach(el => io.observe(el));
-
-// Formulario → WhatsApp
-const form = document.getElementById("form");
-form.addEventListener("submit", e => {
-  e.preventDefault();
-  const req = { nombre: "Ingresá tu nombre", tel: "Ingresá un teléfono", origen: "Indicá el origen", destino: "Indicá el destino", tipo: "Elegí el tipo de carga" };
-  let ok = true;
-  for (const [id, msg] of Object.entries(req)) {
-    const el = document.getElementById(id), err = el.parentElement.querySelector(".error");
-    const vacio = !el.value.trim();
-    err.textContent = vacio ? msg : "";
-    if (vacio && ok) { el.focus(); ok = false; }
-  }
-  if (!ok) return;
-  const f = Object.fromEntries(new FormData(form));
-  const texto = `Hola RS Transporte! Quiero pedir una cotización.\n\n• Nombre: ${f.nombre}\n• Teléfono: ${f.tel}\n• Origen: ${f.origen}\n• Destino: ${f.destino}\n• Tipo de carga: ${f.tipo}` + (f.msj ? `\n• Detalle: ${f.msj}` : "");
-  window.open(waUrl(texto), "_blank");
-});
-</script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

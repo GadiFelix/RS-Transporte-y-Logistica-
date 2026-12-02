@@ -1,0 +1,86 @@
+// ====== CONFIGURACIÓN: cambiá acá el número de WhatsApp (formato internacional sin +) ======
+const WHATSAPP = "5493434431008";
+const MSJ_DEFAULT = "Hola RS Transporte, quiero hacer una consulta.";
+
+const waUrl = (txt) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`;
+document.querySelectorAll(".js-wa").forEach(a => { a.href = waUrl(MSJ_DEFAULT); a.target = "_blank"; a.rel = "noopener"; });
+document.getElementById("anio").textContent = new Date().getFullYear();
+
+// Video de fotos en la portada
+(() => {
+  const slider = document.getElementById("slider");
+  const imgs = [...slider.querySelectorAll("img")], cont = document.getElementById("puntos"), btnPausa = document.getElementById("pausa");
+  if (imgs.length < 2) return;
+  const DURACION = 5000;
+  // Las demás fotos se cargan recién cuando la página terminó de cargar
+  const cargarResto = () => imgs.forEach(im => { if (im.dataset.src) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.src; } });
+  document.readyState === "complete" ? setTimeout(cargarResto, 300) : addEventListener("load", () => setTimeout(cargarResto, 300));
+  let i = 0, timer = null, pausado = false;
+  const botones = imgs.map((_, n) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-label", "Ver foto " + (n + 1));
+    b.addEventListener("click", () => ir(n));
+    cont.appendChild(b); return b;
+  });
+  function programar() { clearTimeout(timer); if (!pausado && !document.hidden) timer = setTimeout(() => ir(i + 1), DURACION); }
+  function ir(n) {
+    imgs[i].classList.remove("activa"); botones[i].classList.remove("on"); botones[i].removeAttribute("aria-current");
+    i = (n + imgs.length) % imgs.length;
+    void botones[i].offsetWidth; // reinicia la barrita
+    imgs[i].classList.add("activa"); botones[i].classList.add("on"); botones[i].setAttribute("aria-current", "true");
+    programar();
+  }
+  function pausar(valor) {
+    pausado = valor;
+    btnPausa.setAttribute("aria-pressed", valor);
+    btnPausa.setAttribute("aria-label", valor ? "Reanudar fotos" : "Pausar fotos");
+    slider.closest(".hero").classList.toggle("slider-pausado", valor);
+    valor ? clearTimeout(timer) : ir(i);
+  }
+  btnPausa.addEventListener("click", () => pausar(!pausado));
+  document.addEventListener("visibilitychange", () => { if (!pausado) document.hidden ? clearTimeout(timer) : programar(); });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { botones[0].classList.add("on"); pausar(true); return; }
+  ir(0);
+})();
+
+// Mail protegido contra robots de spam
+(() => {
+  const mail = ["planetazanni", "gmail.com"].join("@");
+  document.querySelectorAll(".js-mail").forEach(a => a.href = "mailto:" + mail);
+  document.querySelectorAll(".js-mail-txt").forEach(el => el.textContent = mail);
+})();
+
+// Header sólido al hacer scroll
+const header = document.getElementById("header");
+const onScroll = () => header.classList.toggle("solido", scrollY > 40);
+addEventListener("scroll", onScroll); onScroll();
+
+// Menú celular
+const burger = document.getElementById("burger"), menu = document.getElementById("menu");
+burger.addEventListener("click", () => {
+  const abierto = menu.classList.toggle("abierto");
+  burger.setAttribute("aria-expanded", abierto);
+});
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("abierto")));
+
+// Animación de aparición
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".rev").forEach(el => io.observe(el));
+
+// Formulario → WhatsApp
+const form = document.getElementById("form");
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const req = { nombre: "Ingresá tu nombre", tel: "Ingresá un teléfono", origen: "Indicá el origen", destino: "Indicá el destino", tipo: "Elegí el tipo de carga", cant: "Indicá una cantidad aproximada" };
+  let ok = true;
+  for (const [id, msg] of Object.entries(req)) {
+    const el = document.getElementById(id), err = el.parentElement.querySelector(".error");
+    const vacio = !el.value.trim();
+    err.textContent = vacio ? msg : "";
+    if (vacio && ok) { el.focus(); ok = false; }
+  }
+  if (!ok) return;
+  const f = Object.fromEntries(new FormData(form));
+  const texto = `Hola RS Transporte! Quiero pedir una cotización.\n\n• Nombre: ${f.nombre}\n• Teléfono: ${f.tel}\n• Origen: ${f.origen}\n• Destino: ${f.destino}\n• Tipo de carga: ${f.tipo}\n• Cantidad: ${f.cant}` + (f.fecha ? `\n• Fecha estimada: ${f.fecha.split("-").reverse().join("/")}` : "") + `\n• Frecuencia: ${f.frec}` + (f.msj ? `\n• Detalle: ${f.msj}` : "");
+  window.open(waUrl(texto), "_blank");
+});
