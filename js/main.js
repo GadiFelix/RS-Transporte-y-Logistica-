@@ -81,6 +81,22 @@ document.getElementById("anio").textContent = new Date().getFullYear();
   });
 })();
 
+// Carrusel de la flota: flechas y arrastre con el mouse
+(() => {
+  const c = document.getElementById("fl-carrusel");
+  if (!c) return;
+  const paso = () => (c.querySelector(".fl-slide")?.offsetWidth || 600) + 20;
+  document.querySelectorAll(".fl-btn").forEach(b => b.addEventListener("click", () => {
+    const dir = +b.dataset.dir, fin = c.scrollLeft + c.clientWidth >= c.scrollWidth - 5;
+    if (dir > 0 && fin) c.scrollTo({ left: 0 }); else if (dir < 0 && c.scrollLeft < 5) c.scrollTo({ left: c.scrollWidth }); else c.scrollBy({ left: dir * paso() });
+  }));
+  c.addEventListener("keydown", e => { if (e.key === "ArrowRight") c.scrollBy({ left: paso() }); if (e.key === "ArrowLeft") c.scrollBy({ left: -paso() }); });
+  let x0 = null, s0 = 0;
+  c.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; x0 = e.clientX; s0 = c.scrollLeft; c.style.scrollSnapType = "none"; c.style.scrollBehavior = "auto"; c.style.cursor = "grabbing"; });
+  addEventListener("pointermove", e => { if (x0 !== null) c.scrollLeft = s0 - (e.clientX - x0); });
+  addEventListener("pointerup", () => { if (x0 === null) return; x0 = null; c.style.scrollSnapType = ""; c.style.scrollBehavior = ""; c.style.cursor = ""; });
+})();
+
 // Header sólido al hacer scroll
 const header = document.getElementById("header");
 const onScroll = () => header.classList.toggle("solido", scrollY > 40);
