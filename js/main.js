@@ -6,41 +6,26 @@ const waUrl = (txt) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)
 document.querySelectorAll(".js-wa").forEach(a => { a.href = waUrl(MSJ_DEFAULT); a.target = "_blank"; a.rel = "noopener"; });
 document.getElementById("anio").textContent = new Date().getFullYear();
 
-// Video de fotos en la portada
+// Video de fotos en la portada (pasan solas, sin controles)
 (() => {
   const slider = document.getElementById("slider");
-  const imgs = [...slider.querySelectorAll("img")], cont = document.getElementById("puntos"), btnPausa = document.getElementById("pausa");
+  const imgs = [...slider.querySelectorAll("img")];
   if (imgs.length < 2) return;
   const DURACION = 5000;
   // Las demás fotos se cargan recién cuando la página terminó de cargar
   const cargarResto = () => imgs.forEach(im => { if (im.dataset.src) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.src; } });
   document.readyState === "complete" ? setTimeout(cargarResto, 300) : addEventListener("load", () => setTimeout(cargarResto, 300));
-  let i = 0, timer = null, pausado = false;
-  const botones = imgs.map((_, n) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.setAttribute("aria-label", "Ver foto " + (n + 1));
-    b.addEventListener("click", () => ir(n));
-    cont.appendChild(b); return b;
-  });
-  function programar() { clearTimeout(timer); if (!pausado && !document.hidden) timer = setTimeout(() => ir(i + 1), DURACION); }
-  function ir(n) {
-    imgs[i].classList.remove("activa"); botones[i].classList.remove("on"); botones[i].removeAttribute("aria-current");
-    i = (n + imgs.length) % imgs.length;
-    void botones[i].offsetWidth; // reinicia la barrita
-    imgs[i].classList.add("activa"); botones[i].classList.add("on"); botones[i].setAttribute("aria-current", "true");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; // queda la primera foto fija
+  let i = 0, timer = null;
+  const siguiente = () => {
+    imgs[i].classList.remove("activa");
+    i = (i + 1) % imgs.length;
+    imgs[i].classList.add("activa");
     programar();
-  }
-  function pausar(valor) {
-    pausado = valor;
-    btnPausa.setAttribute("aria-pressed", valor);
-    btnPausa.setAttribute("aria-label", valor ? "Reanudar fotos" : "Pausar fotos");
-    slider.closest(".hero").classList.toggle("slider-pausado", valor);
-    valor ? clearTimeout(timer) : ir(i);
-  }
-  btnPausa.addEventListener("click", () => pausar(!pausado));
-  document.addEventListener("visibilitychange", () => { if (!pausado) document.hidden ? clearTimeout(timer) : programar(); });
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { botones[0].classList.add("on"); pausar(true); return; }
-  ir(0);
+  };
+  const programar = () => { clearTimeout(timer); if (!document.hidden) timer = setTimeout(siguiente, DURACION); };
+  document.addEventListener("visibilitychange", programar);
+  programar();
 })();
 
 // Mail protegido contra robots de spam
