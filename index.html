@@ -159,38 +159,24 @@
 <!-- ===== FLOTA ===== -->
 <section id="flota" class="flota">
   <div class="wrap">
-    <div class="rev">
-      <span class="eyebrow">Nuestra flota</span>
-      <h2 class="display">Equipos <span class="azul">listos para salir</span></h2>
-      <p class="lead">Unidades propias, mantenidas y preparadas para cada tipo de carga.</p>
-      <div class="flota-resumen">
-        <div class="fr-item"><span class="fr-num">3</span><div><b>Mercedes-Benz 1634</b><small>Con batea volcadora</small></div></div>
-        <div class="fr-item"><span class="fr-num azul-bg">2</span><div><b>Iveco 6x2</b><small>Con semirremolque o con batea escalable</small></div></div>
+    <div class="fl-head rev">
+      <div>
+        <span class="eyebrow">Nuestra flota</span>
+        <h2 class="display">Equipos <span class="azul">listos para salir</span></h2>
+        <p class="lead">Unidades propias, preparadas para cada tipo de carga.</p>
+      </div>
+      <div class="fl-flechas">
+        <button type="button" class="fl-btn" data-dir="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="fl-btn" data-dir="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
-    <!-- Para usar tus fotos: guardalas en /img con estos nombres (flota-1.jpg, etc.) -->
-    <div class="flota-grid">
-      <figure class="foto rev">
-        <img src="img/flota-1.webp" srcset="img/flota-1-chica.webp 760w, img/flota-1.webp 1311w" sizes="(max-width:760px) 92vw, 46vw" width="1311" height="1232" alt="Camión con semirremolque cargado de pallets" loading="lazy">
-        <figcaption><small>Cargas paletizadas</small>Semirremolque con barandas</figcaption>
-      </figure>
-      <figure class="foto rev">
-        <img src="img/flota-2.webp" srcset="img/flota-2-chica.webp 597w, img/flota-2.webp 940w" sizes="(max-width:760px) 92vw, 46vw" width="940" height="1197" alt="Camión Iveco blanco cargado de pallets" loading="lazy">
-        <figcaption><small>Flota propia</small>Iveco 6x2</figcaption>
-      </figure>
-      <figure class="foto rev">
-        <img src="img/flota-3.webp" srcset="img/flota-3-chica.webp 760w, img/flota-3.webp 1322w" sizes="(max-width:760px) 92vw, 46vw" width="1322" height="982" alt="Camión con lona azul de noche en ruta" loading="lazy">
-        <figcaption><small>En ruta</small>De día y de noche</figcaption>
-      </figure>
-      <figure class="foto rev">
-        <img src="img/flota-4.webp" srcset="img/flota-4-chica.webp 760w, img/flota-4.webp 1316w" sizes="(max-width:760px) 92vw, 46vw" width="1316" height="1205" alt="Camión cargando en ruta con pala cargadora" loading="lazy">
-        <figcaption><small>Obra</small>Carga en ruta</figcaption>
-      </figure>
-      <figure class="foto rev">
-        <img src="img/portada-2.webp" srcset="img/portada-2-chica.webp 427w, img/portada-2.webp 720w" sizes="(max-width:760px) 92vw, 46vw" width="720" height="1280" alt="Dos Mercedes-Benz 1634 de la flota de RS Transporte" loading="lazy" style="object-position:50% 60%">
-        <figcaption><small>Áridos</small>Mercedes-Benz 1634 para batea</figcaption>
-      </figure>
-    </div>
+  </div>
+  <div class="fl-carrusel rev" id="fl-carrusel" tabindex="0" aria-label="Fotos de la flota. Deslizá para ver más.">
+        <figure class="fl-slide"><img src="img/flota-mercedes-carga.webp" srcset="img/flota-mercedes-carga-chica.webp 760w, img/flota-mercedes-carga.webp 1179w" sizes="(max-width:760px) 88vw, 760px" width="1179" height="770" alt="Mercedes-Benz 1634 de RS Transporte con batea volcadora cargando con excavadora" loading="lazy" style="object-position:50% 32%"></figure>
+        <figure class="fl-slide"><img src="img/flota-iveco-batea.webp" srcset="img/flota-iveco-batea-chica.webp 760w, img/flota-iveco-batea.webp 1030w" sizes="(max-width:760px) 88vw, 760px" width="1030" height="490" alt="Iveco de RS Transporte con batea volcadora" loading="lazy" style="object-position:12% 50%"></figure>
+        <figure class="fl-slide"><img src="img/flota-1.webp" srcset="img/flota-1-chica.webp 760w, img/flota-1.webp 1311w" sizes="(max-width:760px) 88vw, 760px" width="1311" height="1232" alt="Iveco azul de RS Transporte con semirremolque cargado de pallets" loading="lazy" style="object-position:50% 55%"></figure>
+        <figure class="fl-slide"><img src="img/portada-2.webp" srcset="img/portada-2-chica.webp 427w, img/portada-2.webp 720w" sizes="(max-width:760px) 88vw, 760px" width="720" height="1280" alt="Dos Mercedes-Benz 1634 de la flota de RS Transporte" loading="lazy" style="object-position:50% 60%"></figure>
+        <figure class="fl-slide"><img src="img/flota-4.webp" srcset="img/flota-4-chica.webp 760w, img/flota-4.webp 1316w" sizes="(max-width:760px) 88vw, 760px" width="1316" height="1205" alt="Camiones de RS Transporte cargando en ruta con pala cargadora" loading="lazy" style="object-position:50% 55%"></figure>
   </div>
 </section>
 
