@@ -1,12 +1,9 @@
 /* Tipografías (alojadas en la página, licencia SIL OFL) */
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:italic;font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-latin-700-italic.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-latin-800-italic.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:italic;font-weight:900;font-display:swap;src:url(../fonts/barlow-condensed-latin-900-italic.woff2) format('woff2')}
 @font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/barlow-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/barlow-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/barlow-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/barlow-latin-700-normal.woff2) format('woff2')}
 
@@ -18,7 +15,8 @@
   --radio:14px; --max:1200px; --sombra:0 14px 34px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+/* scroll-padding: que el menú fijo no tape títulos ni campos al saltar a ellos */
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{font-family:'Barlow',system-ui,sans-serif;background:var(--negro);color:var(--texto);line-height:1.6;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -65,11 +63,11 @@ header.solido{background:rgba(14,16,19,.94);backdrop-filter:blur(10px);border-bo
 .menu a:not(.btn):hover{color:var(--amarillo)}
 .menu .btn{padding:10px 18px;font-size:1rem}
 .menu a.btn-amarillo{color:var(--negro)}
-.burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
+.burger{display:none;place-items:center;width:44px;height:44px;margin-right:-7px;background:none;border:0;color:#fff;cursor:pointer}
 .burger svg{width:30px;height:30px}
 
 /* Hero: foto a pantalla completa */
-.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;overflow:hidden;background:var(--negro)}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:var(--negro)}
 .hero-bg{position:absolute;inset:0;z-index:0}
 .hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.4s ease,transform 7s linear}
 .hero-bg img.activa{opacity:1;transform:scale(1)}
@@ -93,6 +91,14 @@ header.solido{background:rgba(14,16,19,.94);backdrop-filter:blur(10px);border-bo
 .stat{border-left:4px solid var(--amarillo);padding:2px 0 2px 18px}
 .stat b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.05;color:#fff;white-space:nowrap}
 .stat > span{display:block;color:#b8c1cc;font-size:.9rem;margin-top:4px}
+/* Botón para pausar fotos y animaciones (pauta de accesibilidad WCAG 2.2.2) */
+.pausa{position:absolute;right:max(24px,calc((100% - var(--max)) / 2 + 24px));top:-22px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(14,16,19,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.pausa:hover{background:var(--amarillo);border-color:var(--amarillo);color:var(--negro)}
+.pausa svg{width:18px;height:18px}
+.pausa .ico-play,.pausado .pausa .ico-pausa{display:none}
+.pausado .pausa .ico-play{display:block}
+.pausado .franja-in,.pausado .logo::after,.pausado .mapa-svg .base-pulso{animation-play-state:paused}
+.pausado .hero-bg img{transition:opacity 1.4s ease}
 
 /* Franja */
 .franja{background:var(--amarillo);overflow:hidden;white-space:nowrap;padding:14px 0;transform:skewY(-1.5deg);margin:-10px 0 0;position:relative;z-index:3}
@@ -238,6 +244,8 @@ form{background:var(--negro);border:1px solid var(--linea);border-top:6px solid 
 label{font-size:.88rem;font-weight:600;color:#d5dbe3}
 input,select,textarea{font:inherit;background:var(--carbon-2);border:1px solid var(--linea);border-radius:10px;padding:13px 15px;color:#fff;transition:.2s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amarillo);box-shadow:0 0 0 3px rgba(255,194,26,.18)}
+[aria-invalid="true"]{border-color:#ff7a7a}
+.opc{font-weight:400;color:var(--texto-2)}
 textarea{min-height:120px;resize:vertical}
 .error{color:#ff7a7a;font-size:.82rem;min-height:1em}
 form .btn{margin-top:24px;width:100%;justify-content:center}
@@ -260,12 +268,21 @@ footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--am
 .foot-datos svg{flex:none;width:18px;height:18px;color:var(--amarillo);margin-top:3px}
 .mapa-embed{position:relative;height:220px;border-radius:14px;overflow:hidden;border:1px solid var(--linea);background:radial-gradient(circle at 50% 45%,rgba(61,143,245,.25),transparent 60%),radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.5px) 0 0/14px 14px,#1b222c}
 .mapa-embed iframe{width:100%;height:100%;border:0;filter:grayscale(.25) contrast(1.05)}
+/* El mapa de Google se carga recién al tocar este botón */
+.mapa-btn{position:absolute;inset:0;width:100%;display:grid;place-content:center;justify-items:center;gap:8px;background:none;border:0;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.mapa-btn svg{width:34px;height:34px;color:var(--amarillo);transition:.2s}
+.mapa-btn span{background:rgba(14,16,19,.75);border:1px solid var(--linea);border-radius:999px;padding:6px 16px;transition:.2s}
+.mapa-btn:hover span{background:var(--amarillo);border-color:var(--amarillo);color:var(--negro)}
+.mapa-btn:hover svg{transform:translateY(-3px)}
+.mapa-btn:focus-visible{outline-offset:-4px}
 .mapa-link{display:inline-block;margin-top:10px;font-weight:700;color:var(--amarillo);font-size:.92rem}
 .mapa-link:hover{color:#fff}
 .copy{border-top:1px solid var(--linea);margin-top:44px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--texto-2);font-size:.88rem}
 
 .wa-flot{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--verde);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:.2s}
 .wa-flot:hover{transform:scale(1.08)}
+/* En la portada y en Contacto ya hay botones de WhatsApp: el flotante se esconde para no tapar contenido */
+.wa-flot.oculto{opacity:0;transform:scale(.6);pointer-events:none;visibility:hidden;transition:.25s,visibility 0s .25s}
 .wa-flot svg{width:32px;height:32px;color:#fff}
 
 /* Volver arriba */
@@ -273,6 +290,7 @@ footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--am
 .arriba.ver{opacity:1;transform:none;pointer-events:auto}
 .arriba:hover{background:var(--amarillo);border-color:var(--amarillo);color:var(--negro)}
 .arriba svg{width:20px;height:20px}
+.arriba.oculto{opacity:0;pointer-events:none}
 
 /* Aviso al enviar el formulario */
 .toast{position:fixed;left:50%;bottom:28px;z-index:80;display:flex;align-items:center;gap:14px;max-width:min(440px,calc(100vw - 32px));background:#fff;color:var(--negro);border-radius:14px;padding:14px 14px 14px 18px;box-shadow:0 18px 50px rgba(0,0,0,.45);border-left:5px solid var(--verde);transform:translate(-50%,140%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;pointer-events:none}
@@ -284,13 +302,16 @@ footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--am
 .toast-x:hover{background:#f1f3f5}
 .toast-x svg{width:18px;height:18px}
 
-.rev{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.2,.7,.2,1)}
-.rev.vis{opacity:1;transform:none}
+/* Solo se oculta si el JavaScript cargó: sin JS el contenido se ve igual */
+.js .rev{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.js .rev.vis{opacity:1;transform:none}
 
 @media(max-width:1000px){
-  .menu{position:fixed;inset:78px 0 auto 0;flex-direction:column;background:var(--negro);padding:30px 24px;gap:22px;border-bottom:3px solid var(--amarillo);transform:translateY(-130%);transition:.3s}
-  .menu.abierto{transform:none}
-  .burger{display:block}
+  /* visibility:hidden: cerrado, el menú no recibe el foco del teclado ni lo leen los lectores de pantalla */
+  .menu{position:fixed;inset:78px 0 auto 0;flex-direction:column;background:var(--negro);padding:30px 24px;gap:22px;border-bottom:3px solid var(--amarillo);transform:translateY(-130%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
+  .menu.abierto{transform:none;visibility:visible;transition:transform .3s}
+  .menu a:not(.btn){display:block;padding:6px 12px}
+  .burger{display:grid}
 }
 @media(max-width:1100px){
   .timeline{grid-template-columns:1fr 1fr;row-gap:40px}
@@ -324,4 +345,4 @@ footer{padding:60px 0 30px;background:var(--negro);border-top:6px solid var(--am
   .hero-grid{padding-top:110px}
   .stat b{font-size:1.45rem}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rev{opacity:1;transform:none}.pausa{display:none}}
