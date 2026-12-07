@@ -23,11 +23,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap"></noscript>
-<link rel="preload" as="image" href="img/portada-batea-chica.webp" imagesrcset="img/portada-batea-chica.webp 760w, img/portada-batea.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" href="fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -42,7 +38,7 @@
       <span class="logo-txt"><b>Transporte</b>y logística</span>
     </a>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg>
     </button>
     <ul class="menu" id="menu">
       <li><a href="#servicios">Servicios</a></li>
@@ -61,7 +57,7 @@
 <!-- ===== HERO ===== -->
 <section class="hero" id="inicio">
   <div class="hero-bg" id="slider" aria-label="Fotos de la flota de RS Transporte">
-    <img class="activa" fetchpriority="high" src="img/portada-batea.webp" srcset="img/portada-batea-chica.webp 760w, img/portada-batea.webp 1600w" sizes="100vw" width="1600" height="900" alt="Mercedes-Benz 1634 de RS Transporte con batea volcadora en obra vial" style="object-position:20% 60%">
+    <img class="activa" src="img/portada-batea.webp" srcset="img/portada-batea-chica.webp 760w, img/portada-batea.webp 1600w" sizes="100vw" width="1600" height="900" alt="Mercedes-Benz 1634 de RS Transporte con batea volcadora en obra vial" style="object-position:20% 60%">
     <img data-src="img/portada-3.webp" data-srcset="img/portada-3-chica.webp 673w, img/portada-3.webp 1133w" sizes="100vw" width="1133" height="1280" alt="Playón con camiones y batea volcadora de RS Transporte" style="object-position:58% 55%">
     <img data-src="img/hero.webp" data-srcset="img/hero-chica.webp 689w, img/hero.webp 1200w" sizes="100vw" width="1200" height="1323" alt="Iveco blanco de RS Transporte con semirremolque y lona" style="object-position:40% 60%">
     <img data-src="img/portada-1.webp" data-srcset="img/portada-1-chica.webp 760w, img/portada-1.webp 1280w" sizes="100vw" width="1280" height="960" alt="Iveco azul de RS Transporte con semirremolque y lona azul" style="object-position:45% 70%">
@@ -99,8 +95,8 @@
 
   <div class="hero-stats" aria-label="RS en números">
     <div class="wrap stats">
-      <div class="stat"><b>+10 años</b><span>de trayectoria</span></div>
-      <div class="stat"><b>+10 unidades</b><span>de flota propia</span></div>
+      <div class="stat"><b>+<span class="cuenta" data-hasta="10">10</span> años</b><span>de trayectoria</span></div>
+      <div class="stat"><b>+<span class="cuenta" data-hasta="10">10</span> unidades</b><span>de flota propia</span></div>
       <div class="stat"><b>Todo el país</b><span>viajamos a cualquier provincia</span></div>
       <div class="stat"><b>Paraná</b><span>Entre Ríos, nuestra base</span></div>
     </div>
@@ -116,7 +112,7 @@
 
 <!-- ===== SERVICIOS ===== -->
 <section id="servicios">
-  <video class="serv-video js-video-fondo" muted loop playsinline preload="none" poster="video/batea-descarga-poster.webp" aria-hidden="true" tabindex="-1">
+  <video class="serv-video js-video-fondo" muted loop playsinline preload="none" data-poster="video/batea-descarga-poster.webp" aria-hidden="true" tabindex="-1">
     <source data-src="video/batea-descarga.mp4" type="video/mp4">
   </video>
   <div class="wrap serv-wrap">
@@ -130,25 +126,25 @@
     <div class="serv-grid">
       <article class="serv rev">
         <span class="serv-num">01</span>
-        <div class="serv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20l7-12 4 6 3-4 6 10z"/><path d="M9 8l2-3"/></svg></div>
+        <div class="serv-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m8 3 4 8 5-5 5 15H2z" /></svg></div>
         <h3>Canteras y áridos</h3>
         <p>Retiramos arena y piedra de canteras y la llevamos a obras, corralones y plantas, en bateas volcadoras.</p>
       </article>
       <article class="serv rev">
         <span class="serv-num">02</span>
-        <div class="serv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3L4 21M16 3l4 18"/><path d="M12 4v3M12 11v3M12 18v3"/></svg></div>
+        <div class="serv-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect x="2" y="6" width="20" height="8" rx="1" /><path d="M17 14v7" /><path d="M7 14v7" /><path d="M17 3v3" /><path d="M7 3v3" /><path d="M10 14 2.3 6.3" /><path d="m14 6 7.7 7.7" /><path d="m8 6 8 8" /></svg></div>
         <h3>Obras viales</h3>
         <p>Ripio, asfalto y material para caminos, rutas y urbanizaciones, con descarga directa en obra.</p>
       </article>
       <article class="serv rev">
         <span class="serv-num">03</span>
-        <div class="serv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="7" width="14" height="10" rx="1"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+        <div class="serv-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg></div>
         <h3>Cargas generales</h3>
         <p>Semirremolques con barandas y lona para mercadería paletizada, bolsas y carga suelta.</p>
       </article>
       <article class="serv rev">
         <span class="serv-num">04</span>
-        <div class="serv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></div>
+        <div class="serv-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /><circle cx="18" cy="19" r="3" /><circle cx="6" cy="5" r="3" /></svg></div>
         <h3>Logística y fletes a medida</h3>
         <p>Coordinamos carga, ruta y entrega. ¿Un viaje especial? Contanos qué necesitás mover.</p>
       </article>
@@ -165,18 +161,16 @@
         <h2 class="display">Equipos <span class="azul">listos para salir</span></h2>
         <p class="lead">Unidades propias, preparadas para cada tipo de carga.</p>
       </div>
-      <div class="fl-flechas">
-        <button type="button" class="fl-btn" data-dir="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="fl-btn" data-dir="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
     </div>
-  </div>
-  <div class="fl-carrusel rev" id="fl-carrusel" tabindex="0" aria-label="Fotos de la flota. Deslizá para ver más.">
-        <figure class="fl-slide"><img src="img/flota-mercedes-carga.webp" srcset="img/flota-mercedes-carga-chica.webp 760w, img/flota-mercedes-carga.webp 1179w" sizes="(max-width:760px) 88vw, 760px" width="1179" height="770" alt="Mercedes-Benz 1634 de RS Transporte con batea volcadora cargando con excavadora" loading="lazy" style="object-position:50% 32%"></figure>
-        <figure class="fl-slide"><img src="img/flota-iveco-batea.webp" srcset="img/flota-iveco-batea-chica.webp 760w, img/flota-iveco-batea.webp 1030w" sizes="(max-width:760px) 88vw, 760px" width="1030" height="490" alt="Iveco de RS Transporte con batea volcadora" loading="lazy" style="object-position:12% 50%"></figure>
-        <figure class="fl-slide"><img src="img/flota-1.webp" srcset="img/flota-1-chica.webp 760w, img/flota-1.webp 1311w" sizes="(max-width:760px) 88vw, 760px" width="1311" height="1232" alt="Iveco azul de RS Transporte con semirremolque cargado de pallets" loading="lazy" style="object-position:50% 55%"></figure>
-        <figure class="fl-slide"><img src="img/portada-2.webp" srcset="img/portada-2-chica.webp 427w, img/portada-2.webp 720w" sizes="(max-width:760px) 88vw, 760px" width="720" height="1280" alt="Dos Mercedes-Benz 1634 de la flota de RS Transporte" loading="lazy" style="object-position:50% 60%"></figure>
-        <figure class="fl-slide"><img src="img/flota-4.webp" srcset="img/flota-4-chica.webp 760w, img/flota-4.webp 1316w" sizes="(max-width:760px) 88vw, 760px" width="1316" height="1205" alt="Camiones de RS Transporte cargando en ruta con pala cargadora" loading="lazy" style="object-position:50% 55%"></figure>
+    <div class="fl-visor rev" id="fl-visor" aria-roledescription="carrusel" aria-label="Fotos de la flota">
+        <figure class="fl-slide activa"><img loading="lazy" src="img/flota-mercedes-carga.webp" srcset="img/flota-mercedes-carga-chica.webp 760w, img/flota-mercedes-carga.webp 1179w" sizes="(max-width:760px) 92vw, 1150px" width="1179" height="770" alt="Mercedes-Benz 1634 de RS Transporte con batea volcadora cargando con excavadora" style="object-position:50% 32%"></figure>
+        <figure class="fl-slide"><img data-src="img/flota-iveco-batea.webp" data-srcset="img/flota-iveco-batea-chica.webp 760w, img/flota-iveco-batea.webp 1030w" sizes="(max-width:760px) 92vw, 1150px" width="1030" height="490" alt="Iveco de RS Transporte con batea volcadora" loading="lazy" style="object-position:12% 50%"></figure>
+        <figure class="fl-slide"><img data-src="img/flota-1.webp" data-srcset="img/flota-1-chica.webp 760w, img/flota-1.webp 1311w" sizes="(max-width:760px) 92vw, 1150px" width="1311" height="1232" alt="Iveco azul de RS Transporte con semirremolque cargado de pallets" loading="lazy" style="object-position:50% 28%"></figure>
+        <figure class="fl-slide"><img data-src="img/portada-2.webp" data-srcset="img/portada-2-chica.webp 427w, img/portada-2.webp 720w" sizes="(max-width:760px) 92vw, 1150px" width="720" height="1280" alt="Dos Mercedes-Benz 1634 de la flota de RS Transporte" loading="lazy" style="object-position:50% 44%"></figure>
+        <figure class="fl-slide"><img data-src="img/flota-4.webp" data-srcset="img/flota-4-chica.webp 760w, img/flota-4.webp 1316w" sizes="(max-width:760px) 92vw, 1150px" width="1316" height="1205" alt="Camiones de RS Transporte cargando en ruta con pala cargadora" loading="lazy" style="object-position:50% 55%"></figure>
+        <button type="button" class="fl-btn fl-prev" aria-label="Foto anterior"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m15 18-6-6 6-6" /></svg></button>
+        <button type="button" class="fl-btn fl-next" aria-label="Foto siguiente"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m9 18 6-6-6-6" /></svg></button>
+    </div>
   </div>
 </section>
 
@@ -224,9 +218,9 @@
       <h2 class="display">Trabajo serio, <span class="azul">kilómetro a kilómetro</span></h2>
       <p class="lead">RS Transporte es una empresa de transporte y logística con más de 10 años de trabajo. Somos de Paraná, Entre Ríos. Trabajamos con canteras y obras viales de todo el país, llevando arena, piedra, ripio y asfalto. Nos mueve cumplir con cada cliente: salir a tiempo, cuidar la carga y estar siempre disponibles.</p>
       <div class="valores">
-        <div class="valor"><span class="valor-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><div><h3>Cumplimiento</h3><p>Respetamos tiempos de carga y entrega.</p></div></div>
-        <div class="valor"><span class="valor-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><div><h3>Comunicación directa</h3><p>Hablás con nosotros, sin intermediarios.</p></div></div>
-        <div class="valor"><span class="valor-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span><div><h3>Equipos en condiciones</h3><p>Mantenimiento constante de toda la flota.</p></div></div>
+        <div class="valor"><span class="valor-check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 6 9 17l-5-5" /></svg></span><div><h3>Cumplimiento</h3><p>Respetamos tiempos de carga y entrega.</p></div></div>
+        <div class="valor"><span class="valor-check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 6 9 17l-5-5" /></svg></span><div><h3>Comunicación directa</h3><p>Hablás con nosotros, sin intermediarios.</p></div></div>
+        <div class="valor"><span class="valor-check"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 6 9 17l-5-5" /></svg></span><div><h3>Equipos en condiciones</h3><p>Mantenimiento constante de toda la flota.</p></div></div>
       </div>
       <div class="emp-cta">
         <p><b>¿Tenés una carga para mover?</b> Pasanos origen, destino y tipo de carga, y te respondemos con una cotización sin compromiso.</p>
@@ -234,7 +228,7 @@
       </div>
     </div>
     <figure class="emp-video rev">
-      <video class="js-video-auto" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" title="Tocá para pausar o reanudar" poster="video/flota-recorrida-poster.webp" width="1080" height="1920" aria-label="Video: recorrida por un camión con batea de RS Transporte">
+      <video class="js-video-auto" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" title="Tocá para pausar o reanudar" data-poster="video/flota-recorrida-poster.webp" width="1080" height="1920" aria-label="Video: recorrida por un camión con batea de RS Transporte">
         <source data-src="video/flota-recorrida.mp4" type="video/mp4">
       </video>
       <figcaption>Recorrida por nuestra flota</figcaption>
@@ -249,11 +243,32 @@
       <span class="eyebrow">Cómo trabajamos</span>
       <h2 class="display">Simple y <span class="azul">rápido</span></h2>
     </div>
-    <div class="pasos">
-      <div class="paso rev"><div class="paso-n">01</div><h3>Nos contás</h3><p>Qué cargás, desde dónde, hasta dónde y para cuándo.</p></div>
-      <div class="paso rev"><div class="paso-n">02</div><h3>Cotizamos</h3><p>Te pasamos precio y disponibilidad, sin vueltas.</p></div>
-      <div class="paso rev"><div class="paso-n">03</div><h3>Salimos</h3><p>Cargamos, viajamos y te avisamos cuando está entregado.</p></div>
-    </div>
+    <ol class="timeline">
+      <li class="tl-paso rev">
+        <span class="tl-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span>
+        <span class="tl-n">Paso 01</span>
+        <h3>Nos contás</h3>
+        <p>Qué cargás, desde dónde, hasta dónde y para cuándo.</p>
+      </li>
+      <li class="tl-paso rev">
+        <span class="tl-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg></span>
+        <span class="tl-n">Paso 02</span>
+        <h3>Cotizamos</h3>
+        <p>Te pasamos precio y disponibilidad, sin vueltas.</p>
+      </li>
+      <li class="tl-paso rev">
+        <span class="tl-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg></span>
+        <span class="tl-n">Paso 03</span>
+        <h3>Cargamos y salimos</h3>
+        <p>Retiramos en cantera, planta o depósito y salimos a la ruta.</p>
+      </li>
+      <li class="tl-paso rev">
+        <span class="tl-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21.801 10A10 10 0 1 1 17 3.335" /><path d="m9 11 3 3L22 4" /></svg></span>
+        <span class="tl-n">Paso 04</span>
+        <h3>Entregamos</h3>
+        <p>Descargamos en obra o destino y te avisamos cuando está listo.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -286,6 +301,7 @@
       <details><summary>¿Qué materiales transportan?</summary><p>Nuestra especialidad son los áridos en bateas volcadoras: arena, piedra, ripio y asfalto. Trabajamos con canteras y obras viales. También hacemos cargas generales con semirremolques con barandas y lona.</p></details>
       <details><summary>¿Trabajan con canteras y obras viales?</summary><p>Sí. Retiramos material de canteras y lo llevamos a obras viales, urbanizaciones, corralones y plantas: arena, piedra, ripio y asfalto, con descarga directa en obra.</p></details>
       <details><summary>¿Con qué equipos trabajan?</summary><p>Tenemos más de 10 unidades propias. Entre ellas, 3 Mercedes-Benz 1634 con batea volcadora y 2 Iveco 6x2, que trabajan con semirremolque o con batea escalable.</p></details>
+      <details><summary>¿En qué horario trabajan?</summary><p>Atendemos consultas y cotizaciones de 8 a 17 hs, y el transporte funciona las 24 horas.</p></details>
       <details><summary>¿Cómo pido una cotización?</summary><p>Completá el formulario de esta página o escribinos por WhatsApp. Pasanos el origen, el destino, el material y la cantidad aproximada.</p></details>
     </div>
   </div>
@@ -299,8 +315,10 @@
       <h2 class="display">Pedí tu <span class="azul">cotización</span></h2>
       <p class="lead">Completá el formulario y se abre WhatsApp con tu consulta lista para enviar.</p>
       <div class="datos">
-        <a class="dato js-wa" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><small>Teléfono / WhatsApp</small><b>343 443-1008</b></div></a>
-        <a class="dato js-mail" href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><div><small>Email</small><b class="js-mail-txt">planetazanni [arroba] gmail.com</b></div></a>
+        <a class="dato js-wa" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg><div><small>Teléfono / WhatsApp</small><b>343 443-1008</b></div></a>
+        <a class="dato js-mail" href="#contacto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg><div><small>Email</small><b class="js-mail-txt">planetazanni [arroba] gmail.com</b></div></a>
+        <a class="dato" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Zanni%202650%2C%20Paran%C3%A1%2C%20Entre%20R%C3%ADos" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg><div><small>Base</small><b>Av. Zanni 2650, Paraná</b></div></a>
+        <div class="dato"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg><div><small>Horarios</small><b>Atención de 8 a 17 hs · Transporte las 24 hs</b></div></div>
         <a class="dato" href="https://www.instagram.com/rslogisticaytransporte/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><div><small>Instagram</small><b>@rslogisticaytransporte</b></div></a>
       </div>
     </div>
@@ -335,24 +353,47 @@
 <footer>
   <div class="wrap">
     <div class="foot-grid">
-      <div>
+      <div class="foot-marca">
         <a href="#" class="logo"><span class="logo-rs">R<span>S</span></span><span class="logo-txt"><b>Transporte</b>y logística</span></a>
-        <p>Transporte de áridos para canteras y obras viales, y cargas generales. Desde Paraná, Entre Ríos, a todo el país. Respondemos trabajando.</p>
+        <p>Transporte de áridos para canteras y obras viales, y cargas generales. Desde Paraná, Entre Ríos, a todo el país.</p>
         <div class="redes">
           <a href="https://www.instagram.com/rslogisticaytransporte/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
           <a href="#" class="js-wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 12.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.9-1.9-3.9-3.4-.2-.3 0-.5.5-1.1.2-.2.3-.4.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.3 0-.8.1-1.1.5-.4.4-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg></a>
         </div>
       </div>
       <div><h2 class="foot-tit">Navegación</h2><ul><li><a href="#servicios">Servicios</a></li><li><a href="#flota">Flota</a></li><li><a href="#cobertura">Cobertura</a></li><li><a href="#empresa">Empresa</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
-      <div><h2 class="foot-tit">Contacto</h2><ul><li><a href="#" class="js-wa">343 443-1008</a></li><li><a class="js-mail js-mail-txt" href="#contacto">planetazanni [arroba] gmail.com</a></li></ul></div>
+      <div>
+        <h2 class="foot-tit">Contacto</h2>
+        <ul class="foot-datos">
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg><a href="#" class="js-wa">343 443-1008</a></li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg><a class="js-mail js-mail-txt" href="#contacto">planetazanni [arroba] gmail.com</a></li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Zanni%202650%2C%20Paran%C3%A1%2C%20Entre%20R%C3%ADos" target="_blank" rel="noopener">Av. Zanni 2650, Paraná, Entre Ríos</a></li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg><span>Atención: de 8 a 17 hs<br>Transporte: las 24 hs</span></li>
+        </ul>
+      </div>
+      <div class="foot-mapa">
+        <h2 class="foot-tit">Dónde estamos</h2>
+        <div class="mapa-embed">
+          <iframe src="https://www.google.com/maps?q=Av.%20Zanni%202650%2C%20Paran%C3%A1%2C%20Entre%20R%C3%ADos%2C%20Argentina&amp;z=15&amp;output=embed" title="Mapa: RS Transporte, Av. Zanni 2650, Paraná, Entre Ríos" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <a class="mapa-link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Zanni%202650%2C%20Paran%C3%A1%2C%20Entre%20R%C3%ADos" target="_blank" rel="noopener">Cómo llegar →</a>
+      </div>
     </div>
-    <div class="copy"><span>© <span id="anio"></span> RS Transporte y Logística</span><span>Todos los derechos reservados</span></div>
+    <div class="copy"><span>© <span id="anio"></span> RS Transporte y Logística</span><span>Av. Zanni 2650 · Paraná, Entre Ríos</span></div>
   </div>
 </footer>
 
 <a href="#" class="wa-flot js-wa" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 12.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.9-1.9-3.9-3.4-.2-.3 0-.5.5-1.1.2-.2.3-.4.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.3 0-.8.1-1.1.5-.4.4-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
 </a>
+
+<button type="button" class="arriba" id="arriba" aria-label="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></button>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21.801 10A10 10 0 1 1 17 3.335" /><path d="m9 11 3 3L22 4" /></svg>
+  <div><b>¡Listo! Se abrió WhatsApp</b><span>Tu consulta ya está escrita: solo tocá enviar.</span></div>
+  <button type="button" class="toast-x" aria-label="Cerrar aviso"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+</div>
 
 <script src="js/main.js" defer></script>
 </body>

@@ -7,6 +7,7 @@ Página estática: HTML + CSS + JavaScript. No necesita instalar nada.
 - `css/styles.css` → diseño (colores, tamaños, espaciados)
 - `js/main.js` → funcionamiento (carrusel de fotos, menú del celular, formulario a WhatsApp)
 - `img/` → fotos e íconos
+- `fonts/` → tipografías Barlow y Barlow Condensed (licencia libre SIL OFL), alojadas en la página para que cargue más rápido
 - `video/` → `batea-descarga.mp4` (fondo de "Lo que movemos", 10 s, Full HD) y `flota-recorrida.mp4` (video vertical de "La empresa", HD)
 
 ## Cambios rápidos

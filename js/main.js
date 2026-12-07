@@ -58,13 +58,13 @@ document.getElementById("anio").textContent = new Date().getFullYear();
 (() => {
   const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ahorro = navigator.connection && navigator.connection.saveData;
-  const cargar = v => { v.querySelectorAll("source[data-src]").forEach(s => { s.src = s.dataset.src; s.removeAttribute("data-src"); }); v.load(); };
+  const cargar = v => { if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; } v.querySelectorAll("source[data-src]").forEach(s => { s.src = s.dataset.src; s.removeAttribute("data-src"); }); v.load(); };
   const videos = document.querySelectorAll(".js-video-fondo, .js-video-auto");
   const io = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
     if (e.isIntersecting) {
       if (v.querySelector("source[data-src]")) {
-        if (v.classList.contains("js-video-fondo") && (reducir || ahorro)) return; // queda la foto fija
+        if (v.classList.contains("js-video-fondo") && (reducir || ahorro)) { if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; } return; } // queda la foto fija
         cargar(v);
       }
       if (!reducir) v.play().catch(() => {});
@@ -81,20 +81,50 @@ document.getElementById("anio").textContent = new Date().getFullYear();
   });
 })();
 
-// Carrusel de la flota: flechas y arrastre con el mouse
+// Fotos de la flota: una foto grande, con flechas y deslizando con el dedo
 (() => {
-  const c = document.getElementById("fl-carrusel");
-  if (!c) return;
-  const paso = () => (c.querySelector(".fl-slide")?.offsetWidth || 600) + 20;
-  document.querySelectorAll(".fl-btn").forEach(b => b.addEventListener("click", () => {
-    const dir = +b.dataset.dir, fin = c.scrollLeft + c.clientWidth >= c.scrollWidth - 5;
-    if (dir > 0 && fin) c.scrollTo({ left: 0 }); else if (dir < 0 && c.scrollLeft < 5) c.scrollTo({ left: c.scrollWidth }); else c.scrollBy({ left: dir * paso() });
-  }));
-  c.addEventListener("keydown", e => { if (e.key === "ArrowRight") c.scrollBy({ left: paso() }); if (e.key === "ArrowLeft") c.scrollBy({ left: -paso() }); });
-  let x0 = null, s0 = 0;
-  c.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; x0 = e.clientX; s0 = c.scrollLeft; c.style.scrollSnapType = "none"; c.style.scrollBehavior = "auto"; c.style.cursor = "grabbing"; });
-  addEventListener("pointermove", e => { if (x0 !== null) c.scrollLeft = s0 - (e.clientX - x0); });
-  addEventListener("pointerup", () => { if (x0 === null) return; x0 = null; c.style.scrollSnapType = ""; c.style.scrollBehavior = ""; c.style.cursor = ""; });
+  const v = document.getElementById("fl-visor");
+  if (!v) return;
+  const fotos = [...v.querySelectorAll(".fl-slide")];
+  let i = 0;
+  const cargar = f => { const im = f.querySelector("img"); if (im.dataset.src) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.src; delete im.dataset.srcset; } };
+  const ir = n => {
+    fotos[i].classList.remove("activa");
+    i = (n + fotos.length) % fotos.length;
+    cargar(fotos[i]); cargar(fotos[(i + 1) % fotos.length]);
+    fotos[i].classList.add("activa");
+  };
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { cargar(fotos[1]); o.disconnect(); } }, { rootMargin: "300px" }).observe(v);
+  v.querySelector(".fl-prev").addEventListener("click", () => ir(i - 1));
+  v.querySelector(".fl-next").addEventListener("click", () => ir(i + 1));
+  v.tabIndex = 0;
+  v.addEventListener("keydown", e => { if (e.key === "ArrowRight") ir(i + 1); if (e.key === "ArrowLeft") ir(i - 1); });
+  let x0 = null;
+  v.addEventListener("pointerdown", e => { if (!e.target.closest(".fl-btn")) x0 = e.clientX; });
+  v.addEventListener("pointerup", e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 40) ir(d < 0 ? i + 1 : i - 1); });
+  v.addEventListener("pointercancel", () => x0 = null);
+})();
+
+// Números que cuentan (de 0 al valor) cuando aparecen en pantalla
+(() => {
+  const nums = document.querySelectorAll(".cuenta");
+  if (!nums.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  nums.forEach(n => n.textContent = "0");
+  const animar = n => {
+    const hasta = +n.dataset.hasta, dur = 1400, t0 = performance.now();
+    const paso = t => { const p = Math.min(1, (t - t0) / dur); n.textContent = Math.round(hasta * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { animar(e.target); io.unobserve(e.target); } }), { threshold: .6 });
+  nums.forEach(n => io.observe(n));
+})();
+
+// Botón "volver arriba"
+(() => {
+  const b = document.getElementById("arriba");
+  if (!b) return;
+  addEventListener("scroll", () => b.classList.toggle("ver", scrollY > innerHeight * 1.2), { passive: true });
+  b.addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
 })();
 
 // Header sólido al hacer scroll
@@ -114,6 +144,16 @@ menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.c
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll(".rev").forEach(el => io.observe(el));
 
+// Aviso que aparece al enviar el formulario
+let avisoTimer;
+function mostrarAviso() {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.classList.add("ver");
+  clearTimeout(avisoTimer); avisoTimer = setTimeout(() => t.classList.remove("ver"), 7000);
+}
+document.querySelector(".toast-x")?.addEventListener("click", () => document.getElementById("toast").classList.remove("ver"));
+
 // Formulario → WhatsApp
 const form = document.getElementById("form");
 form.addEventListener("submit", e => {
@@ -130,4 +170,5 @@ form.addEventListener("submit", e => {
   const f = Object.fromEntries(new FormData(form));
   const texto = `Hola RS Transporte! Quiero pedir una cotización.\n\n• Nombre: ${f.nombre}\n• Teléfono: ${f.tel}\n• Origen: ${f.origen}\n• Destino: ${f.destino}\n• Tipo de carga: ${f.tipo}\n• Cantidad: ${f.cant}` + (f.fecha ? `\n• Fecha estimada: ${f.fecha.split("-").reverse().join("/")}` : "") + `\n• Frecuencia: ${f.frec}` + (f.msj ? `\n• Detalle: ${f.msj}` : "");
   window.open(waUrl(texto), "_blank");
+  mostrarAviso();
 });
