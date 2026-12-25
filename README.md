@@ -17,7 +17,7 @@ fonts/ img/ video/
 | --- | --- |
 | **WhatsApp** (5493434431008) | `js/main.js` → constante `WHATSAPP` (la usa el formulario y todos los botones verdes). En `index.html`, los 3 enlaces `wa.me/…` con clase `js-wa` (portada, banda "Respondemos trabajando" y botón flotante): conviene actualizarlos también, porque son el respaldo si el JavaScript no carga. |
 | **Teléfono** (343 443-1008) | `index.html`: bloque "Contacto" (datos), pie de página ("Llamar") y aviso `<noscript>` del formulario. Buscá `4431008`. |
-| **Dirección** (Av. Zanni 2650) | `index.html`: datos de contacto, pie, mapa de Google (`data-src` de `#mapa-embed` y enlace "Cómo llegar") y línea de copyright. `js/main.js`: título del mapa (`iframe.title`). Buscá `Zanni`. |
+| **Dirección** (Av. Zanni 2650) | `index.html`: datos de contacto, pie, mapa de Google (`data-src` de `#mapa-embed`, que usa las coordenadas del lugar, y enlace "Cómo llegar") y línea de copyright. `js/main.js`: título del mapa (`iframe.title`). Buscá `Zanni`. |
 | **Horarios** (8 a 17 hs / 24 hs) | `index.html`: datos de contacto, pie y la pregunta frecuente "¿En qué horario trabajan?". Buscá `17 hs`. |
 | **Correo** | `js/main.js` → constante `MAIL` (se arma por partes para que no lo junten robots de spam). |
 | **Destinos del mapa** | Los textos de la lista accesible salen solos de los `<title>` de cada punto `.dest` del SVG en `index.html`: si agregás un destino, se suma solo. |
