@@ -394,24 +394,19 @@ function iniciarFlotantes() {
 
 /* ==========================================================================
    Mapa de Google: se carga solo al acercarse al pie, para no frenar la portada.
-   Con ahorro de datos activado queda el botón "Ver mapa".
    ========================================================================== */
 
 function iniciarMapaGoogle() {
   const caja = $("#mapa-embed");
-  const boton = $("#mapa-btn");
-  if (!caja || !boton) return;
-  const mostrar = () => {
+  if (!caja) return;
+  cuandoAparezca(caja, () => {
     const iframe = document.createElement("iframe");
     iframe.src = caja.dataset.src;
     iframe.title = "Mapa: RS Transporte, Av. Zanni 2650, Paraná, Entre Ríos";
     iframe.referrerPolicy = "no-referrer-when-downgrade";
     iframe.allowFullscreen = true;
-    boton.replaceWith(iframe);
-    return iframe;
-  };
-  if (ahorroDeDatos) boton.addEventListener("click", () => mostrar().focus());
-  else cuandoAparezca(caja, mostrar, { rootMargin: "300px" });
+    caja.append(iframe);
+  }, { rootMargin: "300px" });
 }
 
 

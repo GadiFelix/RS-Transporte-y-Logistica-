@@ -763,7 +763,7 @@ footer { padding: 60px 0 30px; border-top: 6px solid var(--amarillo); background
 .foot-datos li { display: flex; align-items: flex-start; gap: 10px; color: var(--texto-2); }
 .foot-datos svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--amarillo); }
 
-/* Mapa de Google: se carga al acercarse al pie (con ahorro de datos, al tocar "Ver mapa") */
+/* Mapa de Google: se carga al acercarse al pie */
 .mapa-embed {
   position: relative; overflow: hidden;
   height: 220px;
@@ -774,24 +774,6 @@ footer { padding: 60px 0 30px; border-top: 6px solid var(--amarillo); background
     #1b222c;
 }
 .mapa-embed iframe { width: 100%; height: 100%; border: 0; filter: grayscale(.25) contrast(1.05); }
-.mapa-btn {
-  position: absolute; inset: 0;
-  display: grid; place-content: center; justify-items: center; gap: 8px;
-  width: 100%;
-  border: 0; background: none; color: #fff;
-  font-weight: 700;
-  cursor: pointer;
-}
-.mapa-btn svg { width: 34px; height: 34px; color: var(--amarillo); transition: transform var(--rapido); }
-.mapa-btn span {
-  padding: 6px 16px;
-  border: 1px solid var(--linea); border-radius: 999px;
-  background: rgb(14 16 19 / .75);
-  transition: background-color var(--rapido), border-color var(--rapido), color var(--rapido);
-}
-.mapa-btn:hover span { background: var(--amarillo); border-color: var(--amarillo); color: var(--negro); }
-.mapa-btn:hover svg { transform: translateY(-3px); }
-.mapa-btn:focus-visible { outline-offset: -4px; }
 .mapa-link { display: inline-block; margin-top: 10px; font-weight: 700; font-size: .92rem; color: var(--amarillo); transition: color var(--rapido); }
 .mapa-link:hover { color: #fff; }
 
@@ -908,6 +890,6 @@ footer { padding: 60px 0 30px; border-top: 6px solid var(--amarillo); background
 
 /* Modo de alto contraste de Windows: bordes visibles en controles que dependen del color de fondo */
 @media (forced-colors: active) {
-  .btn, .btn-pausa, .fl-btn, .cob-filtros button, .mapa-btn span, .wa-flot, .arriba { border: 1px solid ButtonText; }
+  .btn, .btn-pausa, .fl-btn, .cob-filtros button, .wa-flot, .arriba { border: 1px solid ButtonText; }
   .cob-filtros button[aria-pressed="true"] { outline: 2px solid Highlight; }
 }
